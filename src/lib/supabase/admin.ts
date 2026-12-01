@@ -48,6 +48,28 @@ export async function claimPriceReminders() {
   return data as PriceReminder[];
 }
 
+export type DealReminder = {
+  deal_id: number;
+  listing_id: number;
+  buyer_id: string;
+  seller_id: string;
+  developer_name: string;
+  plugin_name: string;
+  price_eur: number;
+  kind: "reminder" | "final_warning" | "cancelled" | "license_reminder";
+};
+
+// Purchases that stall (claim_deal_reminders, migration 0073): each step is marked as it is
+// returned, and a "cancelled" one has already been cancelled and its listing put back on sale.
+export async function claimDealReminders() {
+  const { data, error } = await admin.rpc("claim_deal_reminders");
+  if (error) {
+    console.error("claim_deal_reminders failed:", error.message);
+    return [];
+  }
+  return data as DealReminder[];
+}
+
 // Called after delete_my_account() has anonymised the profile. Deleting the auth user erases
 // the email for good; when past deals, messages or reviews still point to the profile, the
 // database refuses it, so the email is replaced instead and the account banned from signing in.

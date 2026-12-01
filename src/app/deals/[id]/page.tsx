@@ -113,8 +113,10 @@ export default async function DealPage({ params, searchParams }: PageProps<"/dea
         <div className="card">
           <h2 className="section-title">This purchase was cancelled</h2>
           <p className="muted">
-            {deal.cancelled_by === user.id ? "You" : isBuyer ? "The seller" : "The buyer"} cancelled
-            it before the payment was confirmed. The listing is back online.
+            {deal.cancelled_by === null
+              ? "It was cancelled automatically: the payment was never confirmed, despite two reminders."
+              : `${deal.cancelled_by === user.id ? "You" : isBuyer ? "The seller" : "The buyer"} cancelled it before the payment was confirmed.`}{" "}
+            The listing is back online.
           </p>
         </div>
       ) : (

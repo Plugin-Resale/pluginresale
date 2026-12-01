@@ -20,7 +20,7 @@ export default function TermsPage() {
       <h1 className="page-title" id="en">
         Terms of Service
       </h1>
-      <p className="lead">Last updated 6 October 2026.</p>
+      <p className="lead">Last updated 1 December 2026.</p>
       <p className="lang-switch">
         <a href="#fr" lang="fr">
           Version française ↓
@@ -97,7 +97,9 @@ export default function TermsPage() {
         never &quot;Friends &amp; Family&quot;. We don&apos;t process, hold, or touch the money at
         any point, and we don&apos;t charge a fee on it. Your payment may be covered by PayPal
         Buyer Protection, under PayPal&apos;s own terms, which we don&apos;t control. Either side
-        can cancel a purchase until the seller confirms the payment arrived.
+        can cancel a purchase until the seller confirms the payment arrived. A purchase whose
+        payment is still not confirmed after two weeks is cancelled automatically, after two
+        email reminders to both sides, and the listing goes back on sale.
       </p>
       <p>
         The listed price includes any license transfer fee the developer charges: the seller
@@ -269,7 +271,7 @@ export default function TermsPage() {
 
       <section id="fr" lang="fr" className="legal-fr">
         <h1 className="page-title">Conditions générales d&apos;utilisation</h1>
-        <p className="lead">Dernière mise à jour : 6 octobre 2026.</p>
+        <p className="lead">Dernière mise à jour : 1er décembre 2026.</p>
         <p className="lang-switch">
           <a href="#en" lang="en">
             English version ↑
@@ -357,7 +359,9 @@ export default function TermsPage() {
           aucun moment, et ne prélevons aucun frais. Votre paiement peut être couvert par la
           Protection des achats PayPal, selon les conditions propres à PayPal, que nous ne
           maîtrisons pas. Chaque partie peut annuler l&apos;achat tant que le vendeur n&apos;a pas
-          confirmé la réception du paiement.
+          confirmé la réception du paiement. Un achat dont le paiement n&apos;est toujours pas
+          confirmé au bout de deux semaines est annulé automatiquement, après deux rappels par
+          email aux deux parties, et l&apos;annonce est remise en vente.
         </p>
         <p>
           Le prix affiché inclut les éventuels frais de transfert de licence facturés par
