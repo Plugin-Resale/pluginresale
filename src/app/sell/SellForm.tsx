@@ -1,12 +1,13 @@
 "use client";
 
-import { useActionState, useId, useMemo, useState, type KeyboardEvent } from "react";
+import { useActionState, useEffect, useId, useMemo, useState, type KeyboardEvent } from "react";
 import { ProofUpload } from "@/components/ProofUpload";
 import { TransferBadge } from "@/components/TransferBadge";
 import { CATEGORIES, FORMATS, type Category, type Developer } from "@/lib/catalog";
 import { pluginImageUrl } from "@/lib/images";
 import { sellerFeeNote } from "@/lib/transfer-fee";
 import { createListing, type SellState } from "./actions";
+import { suggestPluginInfo } from "./suggest";
 
 export type PluginOption = { id: number; name: string; category: Category; developer_id: number };
 
@@ -103,6 +104,31 @@ export function SellForm({
     (values?.newPluginCategory as Category) ?? "",
   );
   const newDeveloper = developers.find((d) => String(d.id) === newDeveloperId) ?? null;
+
+  // AI pre-fill of the developer and category (Perplexity Router), only for fields the seller
+  // hasn't touched, a moment after they stop typing. Shown as a suggestion to check.
+  const [touched, setTouched] = useState(Boolean(values?.developerId));
+  const [suggesting, setSuggesting] = useState(false);
+  const [suggested, setSuggested] = useState(false);
+  const nameToSuggest = showAdd && !touched ? (newPluginName || query).trim() : "";
+  useEffect(() => {
+    if (nameToSuggest.length < 2) return;
+    let stale = false;
+    const timer = setTimeout(async () => {
+      setSuggesting(true);
+      const suggestion = await suggestPluginInfo(nameToSuggest);
+      if (stale) return;
+      setSuggesting(false);
+      setNewDeveloperId(suggestion.developerId ? String(suggestion.developerId) : "");
+      setNewCategory(suggestion.category ?? "");
+      setSuggested(Boolean(suggestion.developerId || suggestion.category));
+    }, 700);
+    return () => {
+      stale = true;
+      clearTimeout(timer);
+      setSuggesting(false);
+    };
+  }, [nameToSuggest]);
 
   const activeDeveloper = selected
     ? developerById.get(selected.plugin.developer_id) ?? null
@@ -229,6 +255,17 @@ export function SellForm({
               Not in the list? Add it: pick the developer and a category, and we&apos;ll add{" "}
               <strong>{newPluginName || query.trim()}</strong> to the catalogue for everyone.
             </p>
+            {suggesting ? (
+              <p className="hint">Looking up the developer and category…</p>
+            ) : (
+              suggested &&
+              !touched && (
+                <p className="hint">
+                  Developer and category suggested automatically: check they&apos;re right before
+                  publishing.
+                </p>
+              )
+            )}
             <div className="field">
               <label className="field-label" htmlFor="developer_id">
                 Developer
@@ -238,7 +275,10 @@ export function SellForm({
                 name="developer_id"
                 className="input"
                 value={newDeveloperId}
-                onChange={(e) => setNewDeveloperId(e.target.value)}
+                onChange={(e) => {
+                  setNewDeveloperId(e.target.value);
+                  setTouched(true);
+                }}
                 required
               >
                 <option value="">Choose a developer…</option>
@@ -273,7 +313,10 @@ export function SellForm({
                   name="new_plugin_category"
                   className="input"
                   value={newCategory}
-                  onChange={(e) => setNewCategory(e.target.value as Category)}
+                  onChange={(e) => {
+                    setNewCategory(e.target.value as Category);
+                    setTouched(true);
+                  }}
                   required
                 >
                   <option value="">Choose a category…</option>
