@@ -7,6 +7,17 @@ const nextConfig: NextConfig = {
     "/blog": ["./content/blog/**/*"],
     "/blog/**": ["./content/blog/**/*", "./public/blog/**/*"],
   },
+  // Short links given to sponsors, so their visitors show up under their own source in
+  // Vercel Analytics (UTM parameters). Temporary redirects: the target can change later.
+  async redirects() {
+    return [
+      {
+        source: "/agartha",
+        destination: "/?utm_source=agartha&utm_medium=youtube&utm_campaign=sponsor",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
