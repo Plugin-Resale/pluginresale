@@ -34,6 +34,8 @@ jobs:
       # and the run of 2026-11-24 failed with "rate limit exceeded". GITHUB_TOKEN lifts
       # the limit for any API call the action still makes.
       - uses: supabase/setup-cli@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           version: 3.4.0
         env:
