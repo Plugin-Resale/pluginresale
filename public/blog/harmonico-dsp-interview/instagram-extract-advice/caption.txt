@@ -4,6 +4,6 @@ Nicolas Barreau (@harmonicodsp): learn the basics of DSP, start simple with a fr
 
 His full answer in the carousel 👉
 
-Full interview on our blog, link in bio.
+Full interview on our blog: pluginresale.com/blog/harmonico-dsp-interview
 
 #audioplugins #pluginsdeveloper #dsp #juce #musicproduction
