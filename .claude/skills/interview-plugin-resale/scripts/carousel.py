@@ -20,7 +20,7 @@
 #           words about it below; image is a file in public/blog/<slug>/, transparent PNG is fine;
 #           [imgh] = max image height, default 520, lower it when the text is long)
 #   end   : like photo, footer shows pluginresale.com/blog and sub should say
-#           "Full interview on our blog, link in bio · Follow @handle"
+#           "Full interview on pluginresale.com/blog · Follow @handle" (never "link in bio")
 # "photo" is a file name inside public/blog/<slug>/. "position" is a CSS background-position.
 # Quotes get the orange quote marks automatically: write them without quote marks. "marks": false
 # on a quote/photo/end slide drops them (a question, or our own text rather than the guest's).

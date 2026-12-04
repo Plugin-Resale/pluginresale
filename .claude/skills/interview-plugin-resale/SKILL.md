@@ -67,7 +67,7 @@ It prints `width`/`height` for each. Insert them as figures: portrait right afte
 </figure>
 ```
 
-**Carousel.** 8 slides: cover (portrait) -> 2-3 strong quotes alternating light/dark -> a gear photo slide with the setup -> a plugin list slide (3 items: name, category tag, short quote) -> 1-2 quotes -> end slide on a photo with "Full interview on our blog, link in bio · Follow <b>@handle</b>". Quotes must be the guest's words from the article (shortening is fine, rewording is not). Copy `references/carousel-example.json`, adapt it, save it in the scratch dir, then:
+**Carousel.** 8 slides: cover (portrait) -> 2-3 strong quotes alternating light/dark -> a gear photo slide with the setup -> a plugin list slide (3 items: name, category tag, short quote) -> 1-2 quotes -> end slide on a photo with "Full interview on pluginresale.com/blog · Follow <b>@handle</b>" (never "link in bio": Victor never puts a link in the bio, 2026-12-04). Quotes must be the guest's words from the article (shortening is fine, rewording is not). Copy `references/carousel-example.json`, adapt it, save it in the scratch dir, then:
 
 ```
 python3 -I .claude/skills/interview-plugin-resale/scripts/carousel.py <config.json>
@@ -75,7 +75,7 @@ python3 -I .claude/skills/interview-plugin-resale/scripts/carousel.py <config.js
 
 Read the contact sheet it prints and fix anything cut, overlapping or badly cropped (`position`, `size`, shorter text).
 
-**Caption.** Write the Instagram caption now, not at scheduling time: the preview must contain it (Victor, 2026-10-13). Same style as the previous interview post in Schedchie: "Interview: <Name> (@handle) <emoji>", 1-2 lines on who they are, "We talked about ...: swipe →", "Full interview on our blog, link in bio.", photographer credits if the guest asked for them, 5 hashtags. Save it as `public/blog/<slug>/instagram/caption.txt` (committed with the slides). The Facebook version is the same text with the direct article URL instead of "link in bio" and without "swipe →".
+**Caption.** Write the Instagram caption now, not at scheduling time: the preview must contain it (Victor, 2026-10-13). Same style as the previous interview post in Schedchie: "Interview: <Name> (@handle) <emoji>", 1-2 lines on who they are, "We talked about ...: swipe →", "Full interview on our blog: pluginresale.com/blog/<slug>" (never "link in bio": Victor never puts a link in the bio, 2026-12-04), photographer credits if the guest asked for them, 5 hashtags. Save it as `public/blog/<slug>/instagram/caption.txt` (committed with the slides). The Facebook version is the same text with the full article URL (https://www.pluginresale.com/blog/<slug>) and without "swipe →".
 
 **Preview PDF** (article + carousel + Instagram caption in one file, what the guest approves; the script reads `caption.txt` and warns if it is missing):
 
@@ -89,7 +89,7 @@ It writes `~/Downloads/<Name>-interview-Plugin-Resale-preview.pdf`. Send it to V
 
 - Date: one interview per week on the blog (Victor, 2026-11-13, replaces the "every 2 days" reading of 6 Nov); take the date 7 days after the latest scheduled interview (`grep -l interview content/blog/*.md` + their `date:`), and say which date to Victor. Never give a guest the dates of the short extract posts, and do not queue those posts months ahead. A post dated in the future appears by itself that day (Paris time).
 - `git mv` the draft to `content/blog/<slug>.md` (drop the `_`), set `date:`, commit + push.
-- Schedchie (group "Plugin Resale"): one post at 18:00 Paris on the publication day for Instagram `pluginresale.official` (17841427360261023) and Facebook "Plugin Resale" (1310570985477213). Slides uploaded with `upload_media` from `https://raw.githubusercontent.com/Plugin-Resale/pluginresale/main/public/blog/<slug>/instagram/slide-N.jpg` (the repo is public; pluginresale.com may challenge bots). Instagram: the approved `caption.txt` text as is, guest invited with `instagram_collaborators` (username without @). Facebook: `facebook_description` = the same text with the direct article URL instead of "link in bio" (and no "swipe →"). If the caption changes after approval, update `caption.txt` too. If another post already holds that 18:00 slot, move it to the next day rather than doubling up.
+- Schedchie (group "Plugin Resale"): one post at 18:00 Paris on the publication day for Instagram `pluginresale.official` (17841427360261023) and Facebook "Plugin Resale" (1310570985477213). Slides uploaded with `upload_media` from `https://raw.githubusercontent.com/Plugin-Resale/pluginresale/main/public/blog/<slug>/instagram/slide-N.jpg` (the repo is public; pluginresale.com may challenge bots). Instagram: the approved `caption.txt` text as is, guest invited with `instagram_collaborators` (username without @). Facebook: `facebook_description` = the same text with the full article URL (and no "swipe →"). If the caption changes after approval, update `caption.txt` too. If another post already holds that 18:00 slot, move it to the next day rather than doubling up.
 
 ## 5. Bookkeeping
 
