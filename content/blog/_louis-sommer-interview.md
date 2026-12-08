@@ -54,7 +54,7 @@ I send both, and if I think it's useful, I'll also provide an amp sim track tail
 
 ### What are your must-have plugins, especially on bass, and why?
 
-- **FabFilter Pro-Q** for cuts, and to easily monitor conflicts with other bass-heavy tracks
+- **FabFilter [Pro-Q 4](/developers/fabfilter/pro-q-4)** (I've had every version before it) for cuts, and to easily monitor conflicts with other bass-heavy tracks
 - **UAD [LA-2A](/developers/universal-audio/teletronix-la-2a-leveler-collection), [1176](/developers/universal-audio/1176-classic-limiter-collection), [API 500 EQs](/developers/universal-audio/api-500-series-eq-collection), [Pultec EQs](/developers/universal-audio/pultec-passive-eq-collection)** for color and control
 - **[Valhalla VintageVerb](/developers/valhalla-dsp/vintageverb)** for its nonlinear algorithm (my secret sauce for slap bass)
 - **[Valhalla UberMod](/developers/valhalla-dsp/ubermod)** for chorus
