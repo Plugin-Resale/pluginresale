@@ -1,17 +1,17 @@
 ---
 title: "Grégoire Chauvot on the Atmos Tree, recording cities in 7.0.2 and building an immersive sound library"
-description: Film sound editor Grégoire Chauvot talks about the Atmos Tree, the nine-microphone 7.0.2 array he designed with Mélia Roger for HAL Audio, recording Urban Atmos in Paris and Zurich, the editing work behind a sound library, and why Soundminer and iZotope RX are the only tools he can't do without.
+description: Film sound editor Grégoire Chauvot talks about the Atmos Tree, the nine-microphone 7.0.2 array he designed with Mélia Roger and Antoine Martin for HAL Audio, recording Urban Atmos in Paris and Zurich, the editing work behind a sound library, and why Soundminer and iZotope RX are the only tools he can't do without.
 date: 2026-12-18
 image: /blog/gregoire-chauvot-interview/paris-rooftop.jpg
 ---
 
-Grégoire Chauvot is a French sound editor for film and series, trained at La Fémis. With sound designer Mélia Roger, he designed the Atmos Tree, a nine-microphone array built to record ambiences natively in 7.0.2, the Dolby Atmos bed format used in cinema. The tree was developed for HAL Audio, the software and sound library brand of the Paris post-production company Polyson, and recorded its immersive libraries: Urban Atmos, Forest Atmos and Public Spaces Atmos.
+Grégoire Chauvot is a French field-recordist and sound editor for film and series, trained at La Fémis. With sound artist Mélia Roger and HAL developer Antoine Martin, he designed the Atmos Tree, a nine-microphone array built to record ambiences natively in 7.0.2, the Dolby Atmos bed format used in cinema. The tree was developed for HAL Audio, the software and sound library brand of the Paris post-production company Polyson, and recorded its immersive libraries: Urban Atmos, Forest Atmos and Public Spaces Atmos.
 
 We talked about how a two-week work placement got him into film sound, the umbrella that came before the tree, the design choices behind the rig, what a recording day looks like with nine microphones on a pole, the editing work behind a library, the only two tools he can't work without, and his advice for anyone who wants to start field recording.
 
 <figure>
   <img src="/blog/gregoire-chauvot-interview/paris-rooftop.jpg" alt="The Atmos Tree, a microphone array on a central pole with arms and furry windshields, set up on a rooftop overlooking Paris" width="1600" height="1200">
-  <figcaption>The Atmos Tree on a Paris rooftop.</figcaption>
+  <figcaption>The Atmos Tree V1 on a Paris rooftop.</figcaption>
 </figure>
 
 ## Background
@@ -59,7 +59,7 @@ We wanted it to be as quick and easy to deploy as possible, while keeping it rea
 
 <figure>
   <img src="/blog/gregoire-chauvot-interview/first-tree.jpg" alt="A microphone tree with arms wrapped in teal tape and furry windshields on each microphone, standing in an office during a test" width="1100" height="1467" loading="lazy">
-  <figcaption>The first tree, during its first test.</figcaption>
+  <figcaption>The first tree (V1), during its first test.</figcaption>
 </figure>
 
 We drew inspiration from umbrellas to design a rig that would allow us to set up all the mics at the same time (at least on the lower level), with each arm arranged around a central aluminium "pole". For that first tree, the designer we worked with (Aurélien Veyrat) came up with the idea of using hiking poles for the arms. It was a smart idea, as they were already manufactured, cheap, lightweight and adjustable.
@@ -90,7 +90,7 @@ We knew it was a rig we would use outdoors while hiking, but that we couldn't si
 
 ### Nine microphones on a tree isn't exactly discreet. What does a typical recording day look like with it?
 
-It's actually the very embodiment of discreet! ;)
+It's actually the very embodiment of discrete! ;)
 
 Jokes aside, it depends on what and where we record. We were actually surprised by how, most of the time, nobody seemed to care about that big, weird-looking thing.
 
@@ -98,7 +98,7 @@ But usually, a recording day starts before the actual day, with scouting and pla
 
 <figure>
   <img src="/blog/gregoire-chauvot-interview/first-tree-melia.jpg" alt="The first microphone tree set up in the middle of a tree-lined path covered in autumn leaves, with Mélia Roger in an orange high-visibility vest crouching next to the recording bags" width="1600" height="900" loading="lazy">
-  <figcaption>The first tree, with Mélia Roger.</figcaption>
+  <figcaption>The first tree (V1), with Mélia Roger.</figcaption>
 </figure>
 
 The tricky thing, compared to smaller systems, is that you can't produce many different variations within a limited area, since it's a kind of "omniscient" way of recording (and it's particularly true when chasing city rumbles). To get variations, we have to record in places that sound very different from one another.
@@ -117,14 +117,14 @@ We spend a lot of time choosing our spots. We try to avoid most unwanted events 
 
 <figure>
   <img src="/blog/gregoire-chauvot-interview/crossroads.jpg" alt="The microphone tree on a tripod in the middle of an empty city crossroads, between apartment buildings and autumn trees" width="1600" height="1600" loading="lazy">
-  <figcaption>Recording at a crossroads.</figcaption>
+  <figcaption>The Atmos Tree V1 recording at a crossroads.</figcaption>
 </figure>
 
 Eventually, we sometimes wear fluorescent vests to look like people doing technical work, which helps explain that weird rig. But since we can't control everything in the field, anything we don't want in the final sound is carefully edited out in post-production. We record for quite long periods to ensure we have interesting and sufficiently long takes after the editing process.
 
 <figure>
   <img src="/blog/gregoire-chauvot-interview/la-defense.jpg" alt="The microphone tree on the esplanade of La Défense, with the Grande Arche and office towers in the background and a person in a yellow high-visibility vest nearby" width="1100" height="1956" loading="lazy">
-  <figcaption>At La Défense, with the Grande Arche in the background.</figcaption>
+  <figcaption>The Atmos Tree V1 at La Défense, with the Grande Arche in the background.</figcaption>
 </figure>
 
 ### What happens once you're back from the field? Tell us about the editing work: selecting, cleaning, making the files loopable, the metadata...
@@ -145,7 +145,7 @@ Some of the most useful recordings, though, took us to amazing rooftops with inc
 
 <figure>
   <img src="/blog/gregoire-chauvot-interview/zurich-rooftop.jpg" alt="The microphone tree on a lit rooftop terrace at dusk, with the lights of Zurich and the hills behind it" width="1600" height="1200" loading="lazy">
-  <figcaption>On a rooftop in Zurich at dusk.</figcaption>
+  <figcaption>The Atmos Tree V1 on a rooftop in Zurich at dusk.</figcaption>
 </figure>
 
 ### Since then you've recorded Forest Atmos and Public Spaces Atmos with the same rig. How has your way of using the Atmos Tree evolved from one library to the next?
@@ -156,7 +156,7 @@ The tree is also regularly booked to record sounds for specific films while they
 
 <figure>
   <img src="/blog/gregoire-chauvot-interview/forest.jpg" alt="The second Atmos Tree, with grey windshields on its microphones, set up on a path in a misty green forest" width="784" height="915" loading="lazy">
-  <figcaption>The Atmos Tree in the forest.</figcaption>
+  <figcaption>The Atmos Tree V2 in the forest.</figcaption>
 </figure>
 
 ## Plugins and advice
