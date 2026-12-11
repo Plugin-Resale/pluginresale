@@ -90,7 +90,7 @@ We knew it was a rig we would use outdoors while hiking, but that we couldn't si
 
 ### Nine microphones on a tree isn't exactly discreet. What does a typical recording day look like with it?
 
-It's actually the very embodiment of discrete! ;)
+It's actually the very embodiment of discreet! ;)
 
 Jokes aside, it depends on what and where we record. We were actually surprised by how, most of the time, nobody seemed to care about that big, weird-looking thing.
 
