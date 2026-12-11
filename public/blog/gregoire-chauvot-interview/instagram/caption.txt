@@ -1,0 +1,9 @@
+Interview: Grégoire Chauvot 🎙️🌳
+
+Film sound editor, trained at La Fémis. With Mélia Roger, he designed the Atmos Tree, a nine-microphone array that records ambiences natively in 7.0.2 (the Dolby Atmos bed format for cinema), for HAL Audio's libraries Urban Atmos, Forest Atmos and Public Spaces Atmos.
+
+We talked about the umbrella that came before the tree, the design choices behind the rig, recording cities with nine mics on a pole, the editing work behind a sound library, the only two tools he can't work without and his advice for field recordists: swipe →
+
+Full interview on our blog: pluginresale.com/blog/gregoire-chauvot-interview
+
+#fieldrecording #dolbyatmos #immersiveaudio #filmsound #sounddesign
