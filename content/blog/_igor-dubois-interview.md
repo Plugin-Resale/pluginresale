@@ -9,6 +9,11 @@ Igor Dubois is a French recording and mixing engineer who has worked with Aya Na
 
 We talked about learning the job in bedrooms and flatshares as much as at school, recording with the final mix in mind, what matters in Theodora's songs, building a vocal chain without too many rules, why the place counts more than the gear, and the one popular plugin that calls for caution.
 
+<figure>
+  <img src="/blog/igor-dubois-interview/portrait.jpg" alt="Igor Dubois smiling, in round glasses and a brown wool jacket, in front of two studio monitors and a red patterned wall" width="1600" height="899">
+  <figcaption>Igor Dubois.</figcaption>
+</figure>
+
 ## Career
 
 ### How did you get into sound?
@@ -55,15 +60,25 @@ I use aux/bus sends a huge amount, for time-based, saturation or dynamics effect
 
 We wanted to have our own place, with my friends and business partners. It gives you more freedom in this industry and it frees up creativity. We do what we can for the place to make people feel as comfortable as possible. For us, that's the most important thing for making good sound, even more than the gear or the technical level. Prelude is the structure we use to develop our artistic projects, like Tetsuro's career.
 
+<figure>
+  <img src="/blog/igor-dubois-interview/studio.jpg" alt="Igor Dubois sitting on a studio chair between two monitors, with a red electric guitar, a keyboard, a small rack of outboard and a microphone around" width="1600" height="899" loading="lazy">
+  <figcaption>Igor Dubois in the studio.</figcaption>
+</figure>
+
 ### What's your setup?
 
 Pro Tools and an Apollo, then loads of plugins. For monitoring, Genelec 1029s with a 1091A sub at home, and PMC 6-2s at the studio. I work essentially in the box: with the amount of revisions we get today, hardware isn't spontaneous enough. I use some when recording, when the inspiration justifies it. Never too much gear for nothing!
+
+<figure>
+  <img src="/blog/igor-dubois-interview/setup.jpg" alt="A studio desk with two PMC monitors, two racks of outboard, a keyboard, guitars on the left and a microphone on a stand" width="1600" height="900" loading="lazy">
+  <figcaption>The new setup, still being installed.</figcaption>
+</figure>
 
 ## Plugins
 
 ### What are your must-have plugins?
 
-[Valhalla](/developers/valhalla-dsp) reverb, FabFilter [Pro-Q 3](/developers/fabfilter/pro-q-3) and [Pro-Q 4](/developers/fabfilter/pro-q-4), Waves [RVox](/developers/waves/renaissance-vox), and the UADx LA-2A (definitely not the regular UAD ones: I can't stand not being able to open a session wherever I am).
+Valhalla [VintageVerb](/developers/valhalla-dsp/vintageverb) and [Room](/developers/valhalla-dsp/room) (I use both), FabFilter [Pro-Q 3](/developers/fabfilter/pro-q-3) and [Pro-Q 4](/developers/fabfilter/pro-q-4), Waves [RVox](/developers/waves/renaissance-vox), and the UADx LA-2A (definitely not the regular UAD ones: I can't stand not being able to open a session wherever I am).
 
 I avoid overly complex, bloated plugins as much as possible. They can eat up time and risk pulling me away from the aesthetic intention.
 
@@ -93,6 +108,9 @@ Technique isn't everything. Inspiration and listening are still what matters mos
 
 On Instagram, the LinkedIn of the industry, haha.
 
+- Igor: [@igordubois.igz](https://www.instagram.com/igordubois.igz/)
+- Polyphonie: [@polyphonie_](https://www.instagram.com/polyphonie_/)
+
 As for upcoming releases: 🤫🤫🤫 (discretion is the key to this job, hehehe).
 
 ---
@@ -102,7 +120,7 @@ As for upcoming releases: 🤫🤫🤫 (discretion is the key to this job, heheh
 Igor has never bought a used license but likes the idea of trying things out that way, or of relying less on subscriptions. Here is what the developers say about reselling the plugins mentioned above:
 
 - **FabFilter [Pro-Q 3](/developers/fabfilter/pro-q-3) and [Pro-Q 4](/developers/fabfilter/pro-q-4)**: about €10 for a License Transfer, bought by the seller in their FabFilter account, then the seller moves the license to the buyer's full name and email. FabFilter treats each major version as a separate product, so Pro-Q 3 can be sold on its own. Educational and NFR licenses can't be transferred, and bundles only as a whole. [FabFilter transfer rules](/developers/fabfilter).
-- **Valhalla DSP reverbs**: transferable. Automatic transfers are temporarily disabled, so the seller asks for the transfer through Valhalla's support form, and the buyer needs a Valhalla DSP account. Only licenses bought on valhalladsp.com. [Valhalla DSP transfer rules](/developers/valhalla-dsp).
+- **Valhalla DSP [VintageVerb](/developers/valhalla-dsp/vintageverb) and [Room](/developers/valhalla-dsp/room)**: transferable. Automatic transfers are temporarily disabled, so the seller asks for the transfer through Valhalla's support form, and the buyer needs a Valhalla DSP account. Only licenses bought on valhalladsp.com. [Valhalla DSP transfer rules](/developers/valhalla-dsp).
 - **Waves [Renaissance Vox](/developers/waves/renaissance-vox)**: 5% of the product's list price (min $10, max $150 per transfer), paid by the seller. The license must be registered for 3+ months, version 9 or later, and covered by an active Waves Update Plan. Creative Access subscriptions can't be transferred. [Waves transfer rules](/developers/waves).
 - **oeksound [soothe2](/developers/oeksound/soothe2) and [soothe3](/developers/oeksound/soothe3)**: the seller deactivates the license everywhere and buys a license transfer on oeksound.com. Licenses must be at least 30 days old, transfers are final, and a soothe3 upgrade can't be sold on its own. [oeksound transfer rules](/developers/oeksound).
 - **Universal Audio LA-2A**: Universal Audio plug-ins can't be sold on their own, only together with the hardware they are registered to. We explain how it works, UADx included, in [our UAD guide](/blog/how-to-sell-your-uad-plugins). [Universal Audio transfer rules](/developers/universal-audio).
