@@ -1,7 +1,7 @@
 ---
 title: "Igor Dubois on mixing Theodora, recording with the final mix in mind and staying spontaneous"
 description: French recording and mixing engineer Igor Dubois talks about going from recording to mixing, working on Theodora's songs, building a vocal chain without too many rules, opening Polyphonie with friends, and the plugins that are on almost every mix.
-date: 2027-01-08
+date: 2026-12-18
 image: /blog/igor-dubois-interview/portrait.jpg
 ---
 
