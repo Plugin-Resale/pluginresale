@@ -1,24 +1,24 @@
 ---
 title: "Grégoire Chauvot on the Atmos Tree, recording cities in 7.0.2 and building an immersive sound library"
-description: Film sound editor Grégoire Chauvot talks about the Atmos Tree, the nine-microphone 7.0.2 array he designed with Mélia Roger and Antoine Martin for HAL Audio, recording Urban Atmos in Paris and Zurich, the editing work behind a sound library, and why Soundminer and iZotope RX are the only tools he can't do without.
+description: Film sound editor Grégoire Chauvot talks about the Atmos Tree, the nine-microphone 7.0.2 array he designed with Mélia Roger and Antoine Martin for HAL Audio, recording Urban Atmos in Paris and Zurich, the editing work behind a sound library, and the tools he can't do without: HAL Cut-it 2, Soundminer and iZotope RX.
 date: 2026-12-18
-image: /blog/gregoire-chauvot-interview/paris-rooftop.jpg
+image: /blog/gregoire-chauvot-interview/lyon-opera.jpg
 ---
 
 Grégoire Chauvot is a French field-recordist and sound editor for film and series, trained at La Fémis. With sound artist Mélia Roger and HAL developer Antoine Martin, he designed the Atmos Tree, a nine-microphone array built to record ambiences natively in 7.0.2, the Dolby Atmos bed format used in cinema. The tree was developed for HAL Audio, the software and sound library brand of the Paris post-production company Polyson, and recorded its immersive libraries: Urban Atmos, Forest Atmos and Public Spaces Atmos.
 
-We talked about how a two-week work placement got him into film sound, the umbrella that came before the tree, the design choices behind the rig, what a recording day looks like with nine microphones on a pole, the editing work behind a library, the only two tools he can't work without, and his advice for anyone who wants to start field recording.
+We talked about how a two-week internship got him into film sound, the umbrella that came before the tree, the design choices behind the rig, what a recording day looks like with nine microphones on a pole, the editing work behind a library, the tools he can't work without, and his advice for anyone who wants to start field recording.
 
 <figure>
-  <img src="/blog/gregoire-chauvot-interview/paris-rooftop.jpg" alt="The Atmos Tree, a microphone array on a central pole with arms and furry windshields, set up on a rooftop overlooking Paris" width="1600" height="1200">
-  <figcaption>The Atmos Tree V1 on a Paris rooftop.</figcaption>
+  <img src="/blog/gregoire-chauvot-interview/lyon-opera.jpg" alt="The second Atmos Tree, a microphone array with furry windshields on a tripod, set up on the square in front of the Lyon opera house under a blue sky" width="725" height="1280">
+  <figcaption>The Atmos Tree V2 in front of the Lyon opera house. Photo: Antoine Martin.</figcaption>
 </figure>
 
 ## Background
 
 ### How did you get into sound in the first place, and what led you to La Fémis?
 
-Like a lot of my colleagues, I got into sound through music. During high school, I was thinking about becoming a live sound engineer because I was spending all my time playing in my teenage rock band. I then had the opportunity to do a two-week work experience placement at a sound post-production house run by an old friend of my mother's, whom she had known since high school. It was actually very far from the music world, but since it was also called "sound engineering", I decided to have a look. That's how I discovered sound design, sound editing and sound mixing for film, and I was instantly hooked by how fun and creative it was. I then decided that was what I wanted to do.
+Like a lot of my colleagues, I got into sound through music. During high school, I was thinking about becoming a live sound engineer because I was spending all my time playing in my teenage rock band. I then had the opportunity to do a two-week internship at a sound post-production house run by an old friend of my mother's, whom she had known since high school. It was actually very far from the music world, but since it was also called "sound engineering", I decided to have a look. That's how I discovered sound design, sound editing and sound mixing for film, and I was instantly hooked by how fun and creative it was. I then decided that was what I wanted to do.
 
 While my parents were really supportive, pursuing a career in cinema when nobody in my family was working in that field was a little daunting. That's why I wanted to give myself the best possible odds by studying at the most "prestigious" (and free) school France had to offer. Louis Lumière and La Fémis were both on my radar, and I was accepted at the latter after spending two years studying sound engineering in a more technical way (BTS) to prepare for the entrance exams.
 
@@ -71,7 +71,7 @@ For transport, we had to split the rig in two. So, once the seven lower mics wer
   <figcaption>The multicore cables and their Harting connectors.</figcaption>
 </figure>
 
-Regarding the dimensions, we worked empirically, combining our own impressions with Michael Williams' research and experimenting with different microphone spacings.
+Regarding the dimensions, we worked empirically, combining our own impressions with Michael Williams' research and experimenting with different microphone spacings. We did a lot of listening sessions, gathering HAL's artists such as Nicolas Becker and Cyril Holtz to benefit from their feedback and define the right setup.
 
 Although that omni tree was really nice, we agreed that a more "cinematographic" rig would be more adapted to our needs. So we designed a second tree using cardioids to emphasise localisation (which also allowed us to reduce mic spacing) and adopting a more rectangular layout, closer to what a cinema speaker system looks like.
 
@@ -129,19 +129,26 @@ Eventually, we sometimes wear fluorescent vests to look like people doing techni
 
 ### What happens once you're back from the field? Tell us about the editing work: selecting, cleaning, making the files loopable, the metadata...
 
+Most of the editing and metadata work was done by Rodrigo Sacic (who is in charge of the in-house sound library at Polyson, Paris, as well as developing the new commercial library), who did wonders.
+
 Once we're back from the field, a tedious editing process begins. We start by curating the library, choosing and sorting the interesting takes to maintain an overall view of the collection. We try to avoid redundancy while building a coherent library, all following a pre-established and more or less comprehensive road map of the library.
 
 Then, as mentioned earlier, we edit out every unwanted event (either manually or using [iZotope RX](/developers/izotope)) and master every file to make it "drag-and-drop ready". For that, we mostly use EQ and clip gain to balance the different channels, aiming for a more cinematic feel, with a slight emphasis on the LCR.
 
-Most of the editing and metadata work was done by Rodrigo Sacic (who is in charge of the in-house sound library at Polyson, Paris, as well as developing the new commercial library), who did wonders. Using [Soundminer](/developers/soundminer), he went really deep into the metadata process, making full use of the "Open-tier" field, which allows for more detailed file categorisation and makes navigating the library really intuitive.
+Using [Soundminer](/developers/soundminer), Rodrigo went really deep into the metadata process, making full use of the "Open-tier" field, which allows for more detailed file categorisation and makes navigating the library really intuitive.
 
 Some of the more static and uneventful files are also loopable, which I think is useful for people working in non-linear media, such as video games.
 
 ### Is there one recording in Urban Atmos you're especially proud of? What's the story behind it?
 
-Unlike Forest Atmos (our second Atmos library), there isn't any particular recording in Urban Atmos that I'd be specifically proud of. But I did feel some pride when I realised, while editing, that most of my needs when it comes to finding a base city layer could be covered by this library.
+To me, there is no recording that stands out especially more than another. But I did feel some pride when I realised, while editing, that most of my needs when it comes to finding a base city layer could be covered by this library.
 
 Some of the most useful recordings, though, took us to amazing rooftops with incredible views over Paris or Zurich.
+
+<figure>
+  <img src="/blog/gregoire-chauvot-interview/paris-rooftop.jpg" alt="The Atmos Tree, a microphone array on a central pole with arms and furry windshields, set up on a rooftop overlooking Paris" width="1600" height="1200" loading="lazy">
+  <figcaption>The Atmos Tree V1 on a Paris rooftop.</figcaption>
+</figure>
 
 <figure>
   <img src="/blog/gregoire-chauvot-interview/zurich-rooftop.jpg" alt="The microphone tree on a lit rooftop terrace at dusk, with the lights of Zurich and the hills behind it" width="1600" height="1200" loading="lazy">
@@ -155,6 +162,11 @@ I personally try more "engaging" rig placements more often now, taking the risk 
 The tree is also regularly booked to record sounds for specific films while they're being shot. This gives us the opportunity to record custom sounds directly related to the director's intentions, allowing for more narrative-driven recordings than library sounds, which are supposed to work in a wide variety of films that haven't even been shot yet.
 
 <figure>
+  <img src="/blog/gregoire-chauvot-interview/on-set.jpg" alt="A microphone tree standing behind the audience and the crew on a film set, in an old theatre with a singer on stage" width="1600" height="900" loading="lazy">
+  <figcaption>The Atmos Tree on a film set.</figcaption>
+</figure>
+
+<figure>
   <img src="/blog/gregoire-chauvot-interview/forest.jpg" alt="The second Atmos Tree, with grey windshields on its microphones, set up on a path in a misty green forest" width="784" height="915" loading="lazy">
   <figcaption>The Atmos Tree V2 in the forest.</figcaption>
 </figure>
@@ -163,11 +175,15 @@ The tree is also regularly booked to record sounds for specific films while they
 
 ### Which plugins could you not work without as a sound editor?
 
-Not really plugins, but I couldn't work without [Soundminer](/developers/soundminer) and [iZotope RX](/developers/izotope). Anything else, I think I could manage without. That being said, I mostly work in cinema, on rather naturalistic films. It might be trickier when working on more stylised productions.
+Not really plugins, but before the editing even starts I now systematically throw everything in [HAL Cut-it 2](https://www.hal-audio.com/product/cut-it-2/) to easily obtain every cut and marker that I need. It now even helps to conform the audio mix down to the original multitrack recorded on set.
+
+After that, I couldn't work without [Soundminer](/developers/soundminer) and [iZotope RX](/developers/izotope). Anything else, I think I could manage without. That being said, I mostly work in cinema, on rather naturalistic films. It might be trickier when working on more stylised productions.
 
 ### Any plugins you bought and ended up never really using?
 
-I'm not a big plugin consumer, so I end up using pretty much everything I buy. The only one that comes to mind is [Brusfri](/developers/klevgrand/brusfri) (a denoising plugin). It was praised by a lot of people, but I never found it that much better than the other alternatives. I think it's because I prefer being able to tweak what I'm doing visually in RX and combine different tools in the same environment.
+I'm not a big plugin consumer, so I end up using pretty much everything I buy. One that comes to mind is [Brusfri](/developers/klevgrand/brusfri) (a denoising plugin). It works well, but I'm so used to RX and its different tools that I rarely think of using something else, or need to.
+
+I could also mention some instruments such as [Derailer](https://physicalaudio.co.uk/products/derailer/) (Physical Audio). It is actually quite rare that I need that kind of plugin, so I end up forgetting I have them. On top of that, its licensing system isn't convenient at all for editors moving all the time from one studio to another.
 
 ### What advice would you give someone who wants to get into field recording or immersive audio today?
 
@@ -185,12 +201,14 @@ Good-quality recordings and immersion come first and foremost from listening and
 
 ## Grégoire's tools, second-hand
 
-A sound editor who uses almost everything he buys is rare: most of us have at least one license sitting on a hard drive, like the denoiser Grégoire never took to. Here is what the developers say about reselling the tools he mentions:
+A sound editor who uses almost everything he buys is rare: most of us have at least one license sitting on a hard drive, like the ones Grégoire ends up forgetting he has. Here is what the developers say about reselling the tools he mentions:
 
 - **[Soundminer](/developers/soundminer)**: transferable for a $25 fee. The seller buys the General License Transfer on the Soundminer store and writes in the order comment field that the license changes owner, with the buyer's name, email and iLok User ID, then Soundminer moves the license to the buyer. [Soundminer transfer rules](/developers/soundminer).
 - **iZotope RX ([RX 12 Standard](/developers/izotope/rx-12-standard), [RX 12 Advanced](/developers/izotope/rx-12-advanced), [RX Post Production Suite 9](/developers/izotope/rx-post-production-suite-9))**: free, plus the $25 iLok fee if the product was activated with iLok. The original owner contacts iZotope Account Support to request the transfer. Only full, purchased licenses: time-limited, educational, NFR and retail or hardware-bundled licenses aren't eligible, and a product can only be transferred once. [iZotope transfer rules](/developers/izotope).
 - **Klevgrand [Brusfri](/developers/klevgrand/brusfri)**: not transferable. Klevgrand accounts and licenses are personal and can't be transferred to a third party, except in rare cases decided by Klevgrand itself. [Klevgrand transfer rules](/developers/klevgrand).
+- **HAL Cut-it 2**: not transferable. [HAL's EULA](https://www.hal-audio.com/wp-content/uploads/2025/02/HAL-EULA.pdf) grants a non-transferable right to use the product.
+- **Physical Audio Derailer**: not transferable. [Physical Audio's FAQ](https://physicalaudio.co.uk/faq/) states that its licences are non-transferable.
 
 Looking for one of them? Search for it on [Browse](/browse) and set an alert: we'll email you as soon as someone lists it. And if you have licenses you never use, you can list them for free on the [Sell page](/sell).
 
-*Photos courtesy of Grégoire Chauvot.*
+*Photos courtesy of Grégoire Chauvot. Atmos Tree V2 in Lyon: photo by Antoine Martin.*
