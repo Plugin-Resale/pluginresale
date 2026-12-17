@@ -1,11 +1,11 @@
 ---
 title: "Igor Dubois on mixing Theodora, recording with the final mix in mind and staying spontaneous"
-description: French recording and mixing engineer Igor Dubois talks about going from recording to mixing for Aya Nakamura, mixing Theodora, building a vocal chain without too many rules, opening Polyphonie with friends, and the plugins that are on almost every mix.
+description: French recording and mixing engineer Igor Dubois talks about going from recording to mixing, working on Theodora's songs, building a vocal chain without too many rules, opening Polyphonie with friends, and the plugins that are on almost every mix.
 date: 2027-01-08
 image: /blog/igor-dubois-interview/portrait.jpg
 ---
 
-Igor Dubois is a French recording and mixing engineer who has worked with Aya Nakamura, first recording and then mixing, and with Theodora, including on *Kongolese sous BBL*. With friends and business partners, Igor also set up Polyphonie, recording studios on the edge of Paris, and Prelude, the structure they use to develop their own artistic projects.
+Igor Dubois is a French recording and mixing engineer who has worked for Jul, Damso, Niska, Aya Nakamura and Tiakola, and with Theodora, including on *Kongolese sous BBL*. With friends and business partners, Igor also set up Polyphonie, recording studios on the edge of Paris, and Prelude, the structure they use to develop their own artistic projects.
 
 We talked about learning the job in bedrooms and flatshares as much as at school, recording with the final mix in mind, what matters in Theodora's songs, building a vocal chain without too many rules, why the place counts more than the gear, and the one popular plugin that calls for caution.
 
@@ -20,9 +20,9 @@ We talked about learning the job in bedrooms and flatshares as much as at school
 
 I've always been into sound: even before going to any school, I was already recording and mixing my high school rock band. Then came ISTS (a French sound engineering school), then a year of "Art, création et technologies" at the Université de Montréal, and all that time the studio, in my bedroom, in flatshares or in real studios. That's mostly where I learned to trust myself and my creativity, thanks to people around me I could rely on, who gave me my chance.
 
-### How did you end up on Aya Nakamura's projects?
+### How did you end up working for artists like Jul, Damso, Niska, Aya Nakamura or Tiakola?
 
-I was there to record, we got on well and they called me back. It often comes down to that: being ready the day the opportunity comes up.
+I try to be in the right place at the right time, by making myself available the day the opportunity comes up. Opportunities often start from not much, then you try to stay natural and to offer the most sincere work possible, and from one contact to the next you end up working for talented people.
 
 ### How did you go from recording to mixing?
 
