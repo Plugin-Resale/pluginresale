@@ -1,7 +1,7 @@
 ---
 title: "Grégoire Chauvot on the Atmos Tree, recording cities in 7.0.2 and building an immersive sound library"
 description: Film sound editor Grégoire Chauvot talks about the Atmos Tree, the nine-microphone 7.0.2 array he designed with Mélia Roger and Antoine Martin for HAL Audio, recording Urban Atmos in Paris and Zurich, the editing work behind a sound library, and the tools he can't do without: HAL Cut-it 2, Soundminer and iZotope RX.
-date: 2026-12-18
+date: 2026-12-26
 image: /blog/gregoire-chauvot-interview/lyon-opera.jpg
 ---
 
