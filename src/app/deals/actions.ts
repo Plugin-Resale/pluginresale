@@ -40,7 +40,7 @@ async function notifyDeal(
   });
 }
 
-// "Buy with PayPal": reserves the listing and opens the deal page.
+// Confirmation page after "Buy with PayPal": reserves the listing and opens the deal page.
 export async function startDeal(formData: FormData) {
   const listingId = Number(formData.get("listing_id"));
   if (!Number.isInteger(listingId)) return;
@@ -74,10 +74,9 @@ export async function startDeal(formData: FormData) {
 const STEP_FUNCTIONS = {
   paid: "mark_deal_paid",
   completed: "mark_deal_completed",
-  cancel: "cancel_deal",
 } as const;
 
-// Seller: payment received. Buyer: license received. Either: cancel (before payment).
+// Seller: payment received. Buyer: license received.
 export async function advanceDeal(formData: FormData) {
   const dealId = Number(formData.get("deal_id"));
   const step = String(formData.get("step")) as keyof typeof STEP_FUNCTIONS;
@@ -117,6 +116,26 @@ export async function advanceDeal(formData: FormData) {
         );
       }
     }
+  }
+
+  revalidatePath("/", "layout");
+  redirect(`/deals/${dealId}`);
+}
+
+// Either side cancels before the payment is confirmed, and says why.
+export async function cancelDeal(formData: FormData) {
+  const dealId = Number(formData.get("deal_id"));
+  if (!Number.isInteger(dealId)) return;
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("cancel_deal", {
+    p_deal_id: dealId,
+    p_reason: String(formData.get("reason") ?? ""),
+    p_note: String(formData.get("note") ?? "").slice(0, 500),
+  });
+  if (error) {
+    console.error("cancel_deal failed:", error.message);
+    redirect(`/deals/${dealId}?error=1`);
   }
 
   revalidatePath("/", "layout");

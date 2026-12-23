@@ -26,7 +26,6 @@ import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/supabase/user";
 import { buyerFeeNote } from "@/lib/transfer-fee";
 import { setListingStatus } from "../../account/actions";
-import { startDeal } from "../../deals/actions";
 import { setListingDetails, setListingPrice, setListingProof } from "./actions";
 
 const BUY_ERRORS: Record<string, string> = {
@@ -277,7 +276,7 @@ export default async function ListingPage({
             {buyError === "username" && (
               <p className="notice notice-error">
                 Choose a username in{" "}
-                <Link href={`/account?next=/listings/${listing.id}`}>My account</Link> before
+                <Link href={`/account?next=/listings/${listing.id}/buy`}>My account</Link> before
                 buying.
               </p>
             )}
@@ -332,18 +331,12 @@ export default async function ListingPage({
               </Link>
             ) : listing.status === "active" ? (
               <>
-                {user ? (
-                  <form action={startDeal} className="buy-form">
-                    <input type="hidden" name="listing_id" value={listing.id} />
-                    <button className="btn btn-primary btn-lg btn-block" type="submit">
-                      Buy with PayPal
-                    </button>
-                  </form>
-                ) : (
-                  <Link href={signInUrl(`/listings/${listing.id}`)} className="btn btn-primary btn-lg">
-                    Sign in to buy
-                  </Link>
-                )}
+                <Link
+                  href={user ? `/listings/${listing.id}/buy` : signInUrl(`/listings/${listing.id}/buy`)}
+                  className="btn btn-primary btn-lg"
+                >
+                  {user ? "Buy with PayPal" : "Sign in to buy"}
+                </Link>
                 <Link
                   href={user ? `/listings/${listing.id}/messages` : signInUrl(`/listings/${listing.id}/messages`)}
                   className="btn btn-lg"
@@ -351,8 +344,7 @@ export default async function ListingPage({
                   Message seller
                 </Link>
                 <p className="hint">
-                  Buying reserves the license for you and shows you the seller&apos;s PayPal
-                  details.
+                  You confirm on the next page. Nothing is reserved before that.
                 </p>
               </>
             ) : null}

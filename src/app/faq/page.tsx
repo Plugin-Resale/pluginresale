@@ -125,8 +125,8 @@ function sections(post: (slug: string, text: string) => ReactNode): Section[] {
           q: "How does the payment work?",
           a: (
             <p>
-              When you click &quot;Buy with PayPal&quot;, the listing is reserved for you and you
-              see the seller&apos;s PayPal email. You send the price with PayPal{" "}
+              When you click &quot;Buy with PayPal&quot; and confirm, the listing is reserved for
+              you and you see the seller&apos;s PayPal email. You send the price with PayPal{" "}
               <strong>Goods and Services</strong>, with &quot;Plugin Resale listing #&hellip;&quot;
               in the note (the exact text is shown on your purchase page).
             </p>
@@ -166,7 +166,7 @@ function sections(post: (slug: string, text: string) => ReactNode): Section[] {
             <ol>
               <li>
                 <Link href="/signin">Sign in</Link>, then click &quot;Buy with PayPal&quot; on the
-                listing. The listing is reserved for you.
+                listing and confirm. The listing is then reserved for you.
               </li>
               <li>Pay the seller with PayPal Goods and Services.</li>
               <li>The seller confirms the payment and transfers the license to you.</li>

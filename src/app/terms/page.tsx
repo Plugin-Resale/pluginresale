@@ -92,7 +92,7 @@ export default function TermsPage() {
       <h2>5. Buying and payment</h2>
       <p>
         Plugin Resale is never a party to the payment. When you click &quot;Buy with
-        PayPal&quot;, the listing is reserved for you and you see the seller&apos;s PayPal email.
+        PayPal&quot; and confirm, the listing is reserved for you and you see the seller&apos;s PayPal email.
         You then pay the seller directly with PayPal <strong>Goods &amp; Services</strong> —
         never &quot;Friends &amp; Family&quot;. We don&apos;t process, hold, or touch the money at
         any point, and we don&apos;t charge a fee on it. Your payment may be covered by PayPal
@@ -352,7 +352,7 @@ export default function TermsPage() {
         <h2>5. Acheter et payer</h2>
         <p>
           Plugin Resale n&apos;est jamais partie au paiement. Lorsque vous cliquez sur « Buy with
-          PayPal », l&apos;annonce vous est réservée et l&apos;email PayPal du vendeur vous est
+          PayPal » et confirmez, l&apos;annonce vous est réservée et l&apos;email PayPal du vendeur vous est
           affiché. Vous payez ensuite le vendeur directement via PayPal{" "}
           <strong>Biens et services</strong> (Goods &amp; Services) — jamais « Entre proches »
           (Friends &amp; Family). Nous ne traitons, ne détenons ni ne manipulons l&apos;argent à

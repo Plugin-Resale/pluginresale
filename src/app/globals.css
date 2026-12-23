@@ -2123,8 +2123,10 @@ img.avatar {
   margin: 0 0 16px;
 }
 
-.buy-form {
-  width: 100%;
+.buy-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 /* ---------- Messages ---------- */

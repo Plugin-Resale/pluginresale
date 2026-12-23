@@ -9,11 +9,11 @@ import {
   type Developer,
   type ListingCard,
 } from "@/lib/catalog";
-import type { Deal } from "@/lib/deals";
+import { BUYER_CANCEL_REASONS, SELLER_CANCEL_REASONS, type Deal } from "@/lib/deals";
 import type { Review } from "@/lib/reviews";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/supabase/user";
-import { addReview, advanceDeal } from "../actions";
+import { addReview, advanceDeal, cancelDeal } from "../actions";
 
 export const metadata: Metadata = { title: "Purchase", robots: { index: false } };
 
@@ -27,7 +27,7 @@ function stepIndex(deal: Deal) {
 
 function StepButton({ deal, step, label, primary = false }: {
   deal: Deal;
-  step: "paid" | "completed" | "cancel";
+  step: "paid" | "completed";
   label: string;
   primary?: boolean;
 }) {
@@ -39,6 +39,49 @@ function StepButton({ deal, step, label, primary = false }: {
         {label}
       </button>
     </form>
+  );
+}
+
+function CancelForm({ deal, isBuyer }: { deal: Deal; isBuyer: boolean }) {
+  const reasons = isBuyer ? BUYER_CANCEL_REASONS : SELLER_CANCEL_REASONS;
+  const other = isBuyer ? "seller" : "buyer";
+  return (
+    <details className="details-edit">
+      <summary>{isBuyer ? "Cancel this purchase" : "Cancel this sale"}</summary>
+      <form action={cancelDeal}>
+        <input type="hidden" name="deal_id" value={deal.id} />
+        <label htmlFor="cancel-reason" className="field-label">
+          Why are you cancelling?
+        </label>
+        <select id="cancel-reason" name="reason" className="input" defaultValue="" required>
+          <option value="" disabled>
+            Choose a reason
+          </option>
+          {Object.entries(reasons).map(([code, label]) => (
+            <option key={code} value={code}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <label htmlFor="cancel-note" className="field-label">
+          Details (optional)
+        </label>
+        <textarea id="cancel-note" name="note" className="input textarea" rows={2} maxLength={500} />
+        <p className="hint">
+          The {other} sees your answer.{" "}
+          {isBuyer && (
+            <>
+              Already paid? Don&apos;t cancel:{" "}
+              <Link href={`/listings/${deal.listing_id}/messages`}>message the seller</Link> so
+              they confirm the payment.
+            </>
+          )}
+        </p>
+        <button className="btn" type="submit">
+          Confirm cancellation
+        </button>
+      </form>
+    </details>
   );
 }
 
@@ -85,6 +128,11 @@ export default async function DealPage({ params, searchParams }: PageProps<"/dea
 
   const price = formatPrice(deal.price_eur);
   const current = stepIndex(deal);
+  const cancelReason =
+    deal.cancel_reason &&
+    (deal.cancelled_by === deal.buyer_id ? BUYER_CANCEL_REASONS : SELLER_CANCEL_REASONS)[
+      deal.cancel_reason
+    ];
 
   return (
     <main className="container page">
@@ -116,8 +164,20 @@ export default async function DealPage({ params, searchParams }: PageProps<"/dea
             {deal.cancelled_by === null
               ? "It was cancelled automatically: the payment was never confirmed, despite two reminders."
               : `${deal.cancelled_by === user.id ? "You" : isBuyer ? "The seller" : "The buyer"} cancelled it before the payment was confirmed.`}{" "}
-            The listing is back online.
+            {listing.status === "active" && "The listing is back online."}
           </p>
+          {cancelReason && (
+            <p>
+              Reason given: “{cancelReason}”{deal.cancel_note ? ` · ${deal.cancel_note}` : ""}
+            </p>
+          )}
+          {!isBuyer && listing.status === "active" && (
+            <p className="muted">
+              No longer selling it?{" "}
+              <Link href={`/listings/${listing.id}`}>Remove the listing</Link> so nobody else tries
+              to buy it.
+            </p>
+          )}
         </div>
       ) : (
         <div className="deal-layout">
@@ -249,11 +309,7 @@ export default async function DealPage({ params, searchParams }: PageProps<"/dea
             )}
 
             {deal.status === "requested" && (
-              <StepButton
-                deal={deal}
-                step="cancel"
-                label={isBuyer ? "Cancel this purchase" : "Cancel this sale"}
-              />
+              <CancelForm deal={deal} isBuyer={isBuyer} />
             )}
           </div>
 

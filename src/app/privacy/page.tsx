@@ -42,7 +42,8 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Deals, messages and reviews:</strong> records of purchases (status, dates,
-          price), the messages you exchange with other users, and reviews you write or receive.
+          price, and the reason if one is cancelled), the messages you exchange with other users,
+          and reviews you write or receive.
         </li>
         <li>
           <strong>Alerts:</strong> the plugins you ask us to email you about when someone lists
@@ -249,8 +250,8 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Ventes, messages et avis :</strong> l&apos;historique des achats (statut,
-            dates, prix), les messages échangés avec d&apos;autres utilisateurs et les avis que
-            vous rédigez ou recevez.
+            dates, prix et motif en cas d&apos;annulation), les messages échangés avec
+            d&apos;autres utilisateurs et les avis que vous rédigez ou recevez.
           </li>
           <li>
             <strong>Alertes :</strong> les plugins pour lesquels vous nous demandez de vous
