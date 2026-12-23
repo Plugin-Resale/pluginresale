@@ -4,7 +4,8 @@ import { signInUrl } from "@/lib/next-path";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { emailButton, sendEmail } from "@/lib/email";
+import { BUYER_CANCEL_REASONS, SELLER_CANCEL_REASONS } from "@/lib/deals";
+import { emailButton, escapeHtml, sendEmail } from "@/lib/email";
 import { createClient } from "@/lib/supabase/server";
 import { getUserEmail } from "@/lib/supabase/admin";
 
@@ -23,7 +24,7 @@ async function notifyDeal(
   listingId: number,
   notifyUserId: string,
   subject: string,
-  body: string,
+  ...paragraphs: string[]
 ) {
   const [email, { data: listing }] = await Promise.all([
     getUserEmail(notifyUserId),
@@ -36,7 +37,7 @@ async function notifyDeal(
   await sendEmail({
     to: email,
     subject: `${subject}: ${title}`,
-    html: `<h2>${subject}</h2><p>${body}</p>${emailButton(`${origin}/deals/${dealId}`, "View the purchase")}`,
+    html: `<h2>${subject}</h2>${paragraphs.map((p) => `<p>${p}</p>`).join("")}${emailButton(`${origin}/deals/${dealId}`, "View the purchase")}`,
   });
 }
 
@@ -127,15 +128,55 @@ export async function cancelDeal(formData: FormData) {
   const dealId = Number(formData.get("deal_id"));
   if (!Number.isInteger(dealId)) return;
 
+  const reason = String(formData.get("reason") ?? "");
+  const note = String(formData.get("note") ?? "").trim().slice(0, 500);
+
   const supabase = await createClient();
   const { error } = await supabase.rpc("cancel_deal", {
     p_deal_id: dealId,
-    p_reason: String(formData.get("reason") ?? ""),
-    p_note: String(formData.get("note") ?? "").slice(0, 500),
+    p_reason: reason,
+    p_note: note,
   });
   if (error) {
     console.error("cancel_deal failed:", error.message);
     redirect(`/deals/${dealId}?error=1`);
+  }
+
+  // Tell the other side, above all so a buyer does not pay for a cancelled purchase.
+  const { data: deal } = await supabase
+    .from("deals")
+    .select("listing_id, buyer_id, seller_id, cancelled_by")
+    .eq("id", dealId)
+    .single();
+  if (deal) {
+    const byBuyer = deal.cancelled_by === deal.buyer_id;
+    const reasons = byBuyer ? BUYER_CANCEL_REASONS : SELLER_CANCEL_REASONS;
+    const why =
+      `Their reason: &ldquo;${escapeHtml(reasons[reason] ?? "Another reason")}&rdquo;` +
+      (note && `<br>Their note: &ldquo;${escapeHtml(note)}&rdquo;`);
+    if (byBuyer) {
+      await notifyDeal(
+        supabase,
+        dealId,
+        deal.listing_id,
+        deal.seller_id,
+        "The buyer cancelled",
+        "The buyer cancelled their purchase. <strong>Please don't transfer the license.</strong>",
+        why,
+        "Your listing is back on sale, you have nothing to do. If the buyer did pay you, refund them on PayPal.",
+      );
+    } else {
+      await notifyDeal(
+        supabase,
+        dealId,
+        deal.listing_id,
+        deal.buyer_id,
+        "The seller cancelled your purchase",
+        "The seller cancelled this purchase. <strong>Please don't send any payment.</strong>",
+        why,
+        "If you already paid, ask the seller for a refund. If they don't reply, open a dispute on PayPal.",
+      );
+    }
   }
 
   revalidatePath("/", "layout");
