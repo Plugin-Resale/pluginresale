@@ -34,7 +34,7 @@ Mélia Roger and I started working together because of a mutual interest in wild
 
 <figure>
   <img src="/blog/gregoire-chauvot-interview/lombrella.jpg" alt="A red umbrella fitted with small microphones on its tips, set up on a tripod in a snowy forest" width="1600" height="1600" loading="lazy">
-  <figcaption>The Lombrella, the umbrella rig that came before the Atmos Tree.</figcaption>
+  <figcaption>The Lombrella, five Lom Usi Pro microphones on an umbrella, the rig that came before the Atmos Tree.</figcaption>
 </figure>
 
 At that time, a good friend of ours, the brilliant Antoine Martin, had started working with HAL to develop plugins that directly addressed the needs of HAL's mixers and editors. Alongside the plugins, he also wanted to start producing sound libraries, and we suggested the idea of a 7.0.2 library.
@@ -193,6 +193,7 @@ Good-quality recordings and immersion come first and foremost from listening and
 
 ### Where can people follow you and hear your work?
 
+- Instagram: [@gregoirechauvot](https://www.instagram.com/gregoirechauvot/)
 - SoundCloud: [gchauvot](https://soundcloud.com/gchauvot)
 - His film and series credits on [IMDb](https://www.imdb.com/name/nm7502297/)
 - The Atmos Tree libraries (Urban Atmos, Forest Atmos, Public Spaces Atmos) on [HAL Audio](https://www.hal-audio.com/sound-libraries)

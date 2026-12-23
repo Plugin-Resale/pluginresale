@@ -1,6 +1,6 @@
 Why nine mics instead of ambisonics 🎙️
 
-Field-recordist and film sound editor Grégoire Chauvot on the idea behind the Atmos Tree, the 7.0.2 rig designed for HAL Audio (@hal_audio): one source per speaker, all recorded at the same time.
+Field-recordist and film sound editor Grégoire Chauvot (@gregoirechauvot) on the idea behind the Atmos Tree, the 7.0.2 rig designed for HAL Audio (@hal_audio): one source per speaker, all recorded at the same time.
 
 His full answer in the carousel 👉
 
