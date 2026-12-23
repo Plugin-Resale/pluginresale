@@ -52,6 +52,15 @@ export function UsernameForm({
           </span>
         </label>
       )}
+      {!current && (
+        <label className="check form-check">
+          <input type="checkbox" name="deal_emails" />
+          <span>
+            Email me good deals on used plugins (optional, twice a month at most, unsubscribe any
+            time).
+          </span>
+        </label>
+      )}
       <button className="btn btn-primary btn-block" type="submit" disabled={pending}>
         {pending ? "Saving…" : next ? "Save and continue" : "Save username"}
       </button>

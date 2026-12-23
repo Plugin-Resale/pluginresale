@@ -100,7 +100,8 @@ function sections(post: (slug: string, text: string) => ReactNode): Section[] {
               Besides your sign-in links, only about your own deals and conversations: when
               someone buys your listing, when
               the seller confirms your payment, when the buyer confirms they got the license, and
-              when you receive a message. No newsletter, no advertising.
+              when you receive a message. No advertising, and no newsletter unless you tick
+              &quot;Email me good deals&quot; in <Link href="/account">My account</Link>.
             </p>
           ),
         },

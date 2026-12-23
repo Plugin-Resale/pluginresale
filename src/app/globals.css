@@ -1650,6 +1650,12 @@ img.avatar {
   border-top: 1px solid var(--line);
 }
 
+.deal-emails {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
 .avatar-form .avatar {
   width: 72px;
   height: 72px;

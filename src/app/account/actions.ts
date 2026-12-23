@@ -47,6 +47,27 @@ export async function setAvatar(path: string): Promise<{ error?: string }> {
   return {};
 }
 
+// Opts the signed-in user in or out of the good deals email (migration 0075).
+export async function setDealEmails(wanted: boolean): Promise<{ ok: boolean }> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { ok: false };
+
+  const table = supabase.from("deal_email_optins");
+  const { error } = wanted
+    ? await table.insert({ user_id: user.id })
+    : await table.delete().eq("user_id", user.id);
+  // 23505: already opted in.
+  if (error && error.code !== "23505") {
+    console.error("deal email choice failed:", error.message);
+    return { ok: false };
+  }
+  revalidatePath("/account");
+  return { ok: true };
+}
+
 export async function saveUsername(
   _prev: UsernameState,
   formData: FormData,
@@ -89,6 +110,9 @@ export async function saveUsername(
     console.error("profile update failed:", error.message);
     return { status: "error", message: "Something went wrong. Please try again." };
   }
+
+  // Optional box on the first sign-up form. A failure here never blocks the account.
+  if (formData.get("deal_emails") === "on") await setDealEmails(true);
 
   revalidatePath("/", "layout");
   if (next) redirect(next);
@@ -153,6 +177,12 @@ export async function deleteAccount(
   // Alerts are not needed by anyone else: drop them rather than keep them on the anonymised profile.
   const { error: alertsError } = await supabase.from("listing_alerts").delete().eq("user_id", user.id);
   if (alertsError) console.error("listing alerts cleanup failed:", alertsError.message);
+
+  const { error: emailsError } = await supabase
+    .from("deal_email_optins")
+    .delete()
+    .eq("user_id", user.id);
+  if (emailsError) console.error("deal email cleanup failed:", emailsError.message);
 
   // License screenshots and the profile photo are public files: they go with the account
   // (migrations 0048 and 0049).

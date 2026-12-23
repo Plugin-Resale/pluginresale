@@ -9,6 +9,7 @@ import { getCurrentUser } from "@/lib/supabase/user";
 import { deleteAlert } from "./actions";
 import { DeleteAccountForm } from "./DeleteAccountForm";
 import { AvatarForm } from "./AvatarForm";
+import { DealEmailsForm } from "./DealEmailsForm";
 import { UsernameForm } from "./UsernameForm";
 
 export const metadata: Metadata = { title: "My account", robots: { index: false } };
@@ -79,6 +80,11 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
     .order("created_at", { ascending: false })
     .returns<{ id: number; plugin_id: number; plugins: { name: string; developers: { name: string } } }[]>();
 
+  // RLS returns only the user's own row: one row = opted in to the good deals email.
+  const { data: dealEmails, error: dealEmailsError } = await supabase
+    .from("deal_email_optins")
+    .select("user_id");
+
   return (
     <main className="narrow narrow-wide">
       <div className="card">
@@ -109,6 +115,9 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
             username={profile.username}
             currentPath={profile.avatar_path}
           />
+        )}
+        {profile?.username && !dealEmailsError && (
+          <DealEmailsForm initial={dealEmails.length > 0} />
         )}
       </div>
 

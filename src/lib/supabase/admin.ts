@@ -29,6 +29,14 @@ export async function getAlertSubscribers(pluginId: number) {
   return data.map((row) => row.user_id as string);
 }
 
+// Unsubscribe link of the good deals email (deal_email_optins, migration 0075). An unknown
+// token counts as done: the user has already opted out.
+export async function removeDealEmailOptIn(token: string) {
+  const { error } = await admin.from("deal_email_optins").delete().eq("token", token);
+  if (error) console.error("deal email opt-out failed:", error.message);
+  return !error;
+}
+
 export type PriceReminder = {
   listing_id: number;
   seller_id: string;

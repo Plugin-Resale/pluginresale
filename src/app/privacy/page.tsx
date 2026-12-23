@@ -12,7 +12,7 @@ export default function PrivacyPage() {
       <h1 className="page-title" id="en">
         Privacy Policy
       </h1>
-      <p className="lead">Last updated 4 October 2026.</p>
+      <p className="lead">Last updated 23 December 2026.</p>
       <p className="lang-switch">
         <a href="#fr" lang="fr">
           Version française ↓
@@ -50,6 +50,9 @@ export default function PrivacyPage() {
           them.
         </li>
         <li>
+          <strong>Good deals emails:</strong> whether you asked to receive them, and since when.
+        </li>
+        <li>
           <strong>Reports:</strong> if you report content, your email and what you tell us.
         </li>
         <li>
@@ -81,8 +84,13 @@ export default function PrivacyPage() {
           requires hosting providers to keep, answering lawful requests from authorities
           (art. 6(1)(c)).
         </li>
+        <li>
+          <strong>Good deals emails</strong> — a selection of used plugins, twice a month at
+          most, only if you tick the box: your consent (art. 6(1)(a)). You can withdraw it any
+          time, in My account or with the unsubscribe link in each email.
+        </li>
       </ul>
-      <p>We don&apos;t sell your data, and we don&apos;t send you marketing emails.</p>
+      <p>We don&apos;t sell your data, and we don&apos;t send you marketing emails unless you ask for them.</p>
 
       <h2>3. Who can see it</h2>
       <ul>
@@ -101,8 +109,8 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Our service providers</strong>, only as needed to run the site: Supabase
-          (database, sign-in and data hosting), Vercel (website hosting), Resend (sign-in and
-          notification emails), GitHub (storage of our encrypted database backups, which it
+          (database, sign-in and data hosting), Vercel (website hosting), Resend (sign-in,
+          notification and good deals emails), GitHub (storage of our encrypted database backups, which it
           can&apos;t read) and Google (Gmail, which receives the emails sent to
           contact@pluginresale.com, and &ldquo;Continue with Google&rdquo; sign-in if you use
           it).
@@ -154,6 +162,9 @@ export default function PrivacyPage() {
           <strong>Alerts:</strong> until you remove them in My account, or delete your account.
         </li>
         <li>
+          <strong>Good deals emails:</strong> until you unsubscribe, or delete your account.
+        </li>
+        <li>
           <strong>License screenshots and profile photo:</strong> until you remove them, or
           delete your account.
         </li>
@@ -185,6 +196,7 @@ export default function PrivacyPage() {
         <li>Correct it if it&apos;s inaccurate.</li>
         <li>Delete it — you can delete your account yourself from My account.</li>
         <li>Object to, or ask us to restrict, how we use it.</li>
+        <li>Withdraw your consent to our good deals emails at any time.</li>
         <li>
           Tell us what should happen to your data after your death (French Data Protection Act).
         </li>
@@ -218,7 +230,7 @@ export default function PrivacyPage() {
 
       <section id="fr" lang="fr" className="legal-fr">
         <h1 className="page-title">Politique de confidentialité</h1>
-        <p className="lead">Dernière mise à jour : 4 octobre 2026.</p>
+        <p className="lead">Dernière mise à jour : 23 décembre 2026.</p>
         <p className="lang-switch">
           <a href="#en" lang="en">
             English version ↑
@@ -258,6 +270,10 @@ export default function PrivacyPage() {
             prévenir par email dès qu&apos;ils sont mis en vente.
           </li>
           <li>
+            <strong>Emails de bonnes affaires :</strong> votre choix de les recevoir et la date de
+            ce choix.
+          </li>
+          <li>
             <strong>Signalements :</strong> si vous signalez un contenu, votre email et ce que
             vous nous indiquez.
           </li>
@@ -289,8 +305,14 @@ export default function PrivacyPage() {
             imposée aux hébergeurs par la loi française, réponse aux demandes des autorités
             (art. 6.1.c).
           </li>
+          <li>
+            <strong>Emails de bonnes affaires</strong> — une sélection de plugins d&apos;occasion,
+            deux fois par mois au maximum, uniquement si vous cochez la case : votre consentement
+            (art. 6.1.a). Vous pouvez le retirer à tout moment, dans My account ou avec le lien de
+            désinscription présent dans chaque email.
+          </li>
         </ul>
-        <p>Nous ne vendons pas vos données et ne vous envoyons pas d&apos;emails marketing.</p>
+        <p>Nous ne vendons pas vos données et ne vous envoyons pas d&apos;emails marketing, sauf si vous le demandez.</p>
 
         <h2>3. Qui peut y accéder</h2>
         <ul>
@@ -312,7 +334,7 @@ export default function PrivacyPage() {
           <li>
             <strong>Nos sous-traitants</strong>, uniquement pour faire fonctionner le site :
             Supabase (base de données, connexion et hébergement des données), Vercel (hébergement
-            du site), Resend (emails de connexion et de notification), GitHub (stockage de nos
+            du site), Resend (emails de connexion, de notification et de bonnes affaires), GitHub (stockage de nos
             sauvegardes chiffrées, qu&apos;il ne peut pas lire) et Google (Gmail, qui reçoit les
             emails envoyés à contact@pluginresale.com, et la connexion « Continue with Google »
             si vous l&apos;utilisez).
@@ -369,6 +391,10 @@ export default function PrivacyPage() {
             ou que vous supprimiez votre compte.
           </li>
           <li>
+            <strong>Emails de bonnes affaires :</strong> jusqu&apos;à votre désinscription ou la
+            suppression de votre compte.
+          </li>
+          <li>
             <strong>Captures de licence et photo de profil :</strong> jusqu&apos;à ce que vous
             les retiriez, ou que vous supprimiez votre compte.
           </li>
@@ -406,6 +432,7 @@ export default function PrivacyPage() {
             Les faire effacer — vous pouvez supprimer vous-même votre compte depuis My account.
           </li>
           <li>Vous opposer à leur utilisation ou en demander la limitation.</li>
+          <li>Retirer à tout moment votre consentement aux emails de bonnes affaires.</li>
           <li>
             Définir des directives relatives au sort de vos données après votre décès (loi
             Informatique et Libertés).
