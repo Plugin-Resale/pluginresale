@@ -2442,6 +2442,48 @@ img.avatar {
   min-width: 0;
 }
 
+.buyer-offer,
+.seller-offers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.buyer-offer:empty {
+  display: none;
+}
+
+.buyer-offer .notice {
+  margin: 0;
+}
+
+.offer-form summary {
+  display: flex;
+  list-style: none;
+  cursor: pointer;
+}
+
+.offer-form summary::-webkit-details-marker {
+  display: none;
+}
+
+.offer-form form {
+  margin-top: 12px;
+}
+
+.seller-offers ul {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seller-offers li p {
+  margin: 0 0 6px;
+}
+
 .details-edit {
   margin-top: 16px;
   font-size: 14px;

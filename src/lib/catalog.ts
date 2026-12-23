@@ -99,13 +99,18 @@ export type ListingCard = {
   seller_avatar_path: string | null; // seller's optional profile photo
 };
 
-const priceFormat = new Intl.NumberFormat("en-IE", {
-  style: "currency",
-  currency: "EUR",
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 2,
-});
+// €45, but €22.50 rather than €22.5.
+const priceFormat = (digits: number) =>
+  new Intl.NumberFormat("en-IE", {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+const wholePrice = priceFormat(0);
+const centsPrice = priceFormat(2);
 
 export function formatPrice(eur: number) {
-  return priceFormat.format(Number(eur));
+  const amount = Number(eur);
+  return (Number.isInteger(amount) ? wholePrice : centsPrice).format(amount);
 }

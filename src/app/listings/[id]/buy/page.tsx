@@ -10,6 +10,7 @@ import {
   type ListingCard,
 } from "@/lib/catalog";
 import { signInUrl } from "@/lib/next-path";
+import { formatDeadline, offerPrice, usableOffer, type Offer } from "@/lib/offers";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/supabase/user";
 import { buyerFeeNote } from "@/lib/transfer-fee";
@@ -18,9 +19,10 @@ import { startDeal } from "../../../deals/actions";
 export const metadata: Metadata = { title: "Confirm your purchase", robots: { index: false } };
 
 // Between "Buy with PayPal" and the reservation: nothing is reserved until the form is sent.
-export default async function BuyPage({ params }: PageProps<"/listings/[id]/buy">) {
+export default async function BuyPage({ params, searchParams }: PageProps<"/listings/[id]/buy">) {
   const { id: rawId } = await params;
   const id = Number(rawId);
+  const { error: buyError } = await searchParams;
   if (!Number.isInteger(id) || id <= 0) notFound();
 
   const { user } = await getCurrentUser();
@@ -36,14 +38,24 @@ export default async function BuyPage({ params }: PageProps<"/listings/[id]/buy"
   // The listing page explains why it can't be bought (reserved, sold) or shows the seller's tools.
   if (listing.status !== "active" || listing.seller_id === user.id) redirect(`/listings/${id}`);
 
-  const { data: developer } = await supabase
-    .from("developers")
-    .select(DEVELOPER_COLUMNS)
-    .eq("id", listing.developer_id)
-    .single<Developer>();
+  const [{ data: developer }, { data: offers }] = await Promise.all([
+    supabase
+      .from("developers")
+      .select(DEVELOPER_COLUMNS)
+      .eq("id", listing.developer_id)
+      .single<Developer>(),
+    supabase
+      .from("offers")
+      .select("*")
+      .eq("listing_id", id)
+      .eq("buyer_id", user.id)
+      .returns<Offer[]>(),
+  ]);
 
   const title = productName(listing.developer_name, listing.plugin_name);
-  const price = formatPrice(listing.price_eur);
+  const offer = usableOffer(offers, user.id);
+  const amount = offerPrice(listing.price_eur, offer);
+  const price = formatPrice(amount);
   const feeNote = developer ? buyerFeeNote(developer) : null;
 
   return (
@@ -57,6 +69,18 @@ export default async function BuyPage({ params }: PageProps<"/listings/[id]/buy"
       <p className="lead">
         {price} · sold by @{listing.seller_username}
       </p>
+      {offer && (
+        <p className="notice notice-success">
+          The seller accepted your offer: {price} instead of {formatPrice(listing.price_eur)}, until{" "}
+          {formatDeadline(offer.expires_at)}.
+        </p>
+      )}
+      {buyError === "price" && (
+        <p className="notice notice-error">
+          The price has changed since you opened this page: your offer expired or the seller edited
+          the listing. Nothing was reserved. The price is now {price}.
+        </p>
+      )}
 
       <div className="deal-layout">
         <div className="deal-main">
@@ -76,6 +100,7 @@ export default async function BuyPage({ params }: PageProps<"/listings/[id]/buy"
             {feeNote && <p className="hint">{feeNote}</p>}
             <form action={startDeal} className="buy-confirm">
               <input type="hidden" name="listing_id" value={id} />
+              <input type="hidden" name="price" value={amount} />
               <label className="check">
                 <input type="checkbox" name="ready" required />
                 I&apos;ve read the transfer rules and I&apos;m ready to pay {price} now.

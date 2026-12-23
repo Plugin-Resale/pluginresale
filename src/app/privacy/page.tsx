@@ -41,8 +41,8 @@ export default function PrivacyPage() {
           screenshot of your license, and the PayPal email you enter when selling.
         </li>
         <li>
-          <strong>Deals, messages and reviews:</strong> records of purchases (status, dates,
-          price, and the reason if one is cancelled), the messages you exchange with other users,
+          <strong>Deals, offers, messages and reviews:</strong> records of purchases (status, dates,
+          price, and the reason if one is cancelled), the price offers you make or receive, the messages you exchange with other users,
           and reviews you write or receive.
         </li>
         <li>
@@ -70,7 +70,7 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Running the marketplace</strong> — your account, listings, purchases,
-          messages, alerts and the emails a deal, message or alert needs: to perform our
+          offers, messages, alerts and the emails a deal, offer, message or alert needs: to perform our
           contract with you
           (GDPR art. 6(1)(b)).
         </li>
@@ -100,7 +100,7 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>The other side of a deal:</strong> the buyer of an active purchase sees the
-          seller&apos;s PayPal email; buyer and seller see each other&apos;s username and their
+          seller&apos;s PayPal email; buyer and seller see each other&apos;s username, offers and
           messages.
         </li>
         <li>
@@ -155,7 +155,7 @@ export default function PrivacyPage() {
           3 years are deleted, after an email warning.
         </li>
         <li>
-          <strong>Deals, messages and reviews:</strong> 5 years after the deal or the
+          <strong>Deals, offers, messages and reviews:</strong> 5 years after the deal or the
           conversation ends (the time limit for legal claims), then deleted.
         </li>
         <li>
@@ -261,8 +261,8 @@ export default function PrivacyPage() {
             vendre.
           </li>
           <li>
-            <strong>Ventes, messages et avis :</strong> l&apos;historique des achats (statut,
-            dates, prix et motif en cas d&apos;annulation), les messages échangés avec
+            <strong>Ventes, offres, messages et avis :</strong> l&apos;historique des achats (statut,
+            dates, prix et motif en cas d&apos;annulation), les offres de prix envoyées ou reçues, les messages échangés avec
             d&apos;autres utilisateurs et les avis que vous rédigez ou recevez.
           </li>
           <li>
@@ -292,7 +292,7 @@ export default function PrivacyPage() {
         <ul>
           <li>
             <strong>Fonctionnement de la plateforme</strong> — compte, annonces, achats,
-            messages, alertes et emails nécessaires à une vente, un message ou une alerte :
+            offres, messages, alertes et emails nécessaires à une vente, une offre, un message ou une alerte :
             exécution du contrat qui nous lie (art. 6.1.b du RGPD).
           </li>
           <li>
@@ -324,7 +324,7 @@ export default function PrivacyPage() {
           <li>
             <strong>L&apos;autre partie d&apos;une vente :</strong> l&apos;acheteur d&apos;un achat
             en cours voit l&apos;email PayPal du vendeur ; l&apos;acheteur et le vendeur voient le
-            pseudo de l&apos;autre et leurs messages.
+            pseudo de l&apos;autre, leurs offres et leurs messages.
           </li>
           <li>
             <strong>Nous :</strong> nous pouvons accéder aux données lorsque c&apos;est
@@ -383,7 +383,7 @@ export default function PrivacyPage() {
             inactifs depuis 3 ans sont supprimés, après un email d&apos;avertissement.
           </li>
           <li>
-            <strong>Ventes, messages et avis :</strong> 5 ans après la fin de la vente ou de la
+            <strong>Ventes, offres, messages et avis :</strong> 5 ans après la fin de la vente ou de la
             conversation (délai de prescription des actions en justice), puis supprimés.
           </li>
           <li>

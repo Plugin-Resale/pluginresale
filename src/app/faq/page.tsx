@@ -98,7 +98,7 @@ function sections(post: (slug: string, text: string) => ReactNode): Section[] {
           a: (
             <p>
               Besides your sign-in links, only about your own deals and conversations: when
-              someone buys your listing, when
+              someone buys your listing, makes you an offer or answers yours, when
               the seller confirms your payment, when the buyer confirms they got the license, and
               when you receive a message. No advertising, and no newsletter unless you tick
               &quot;Email me good deals&quot; in <Link href="/account">My account</Link>.
@@ -260,9 +260,11 @@ function sections(post: (slug: string, text: string) => ReactNode): Section[] {
           q: "Can I negotiate the price?",
           a: (
             <p>
-              There&apos;s no offer button yet, but you can suggest a price to the seller with
-              &quot;Message seller&quot;. If they agree, they relist at the new price and you buy
-              that listing.
+              Yes. Click &quot;Make an offer&quot; on the listing and enter your price, from half
+              the listed price. The seller has 3 days to accept or decline. If they accept, you
+              have 48 hours to buy at that price. The license isn&apos;t reserved until you
+              confirm the purchase, so someone else can still buy it first. You can make 2 offers
+              per listing, and only you and the seller see them.
             </p>
           ),
         },

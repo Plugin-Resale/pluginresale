@@ -46,10 +46,15 @@ export async function startDeal(formData: FormData) {
   const listingId = Number(formData.get("listing_id"));
   if (!Number.isInteger(listingId)) return;
 
+  // The price shown on the confirmation page: the database refuses to reserve at another one.
   const supabase = await createClient();
-  const { data: dealId, error } = await supabase.rpc("start_deal", { p_listing_id: listingId });
+  const { data: dealId, error } = await supabase.rpc("start_deal", {
+    p_listing_id: listingId,
+    p_expected_price: Number(formData.get("price")),
+  });
 
   if (error) {
+    if (error.message === "PRICE_CHANGED") redirect(`/listings/${listingId}/buy?error=price`);
     const code = START_ERRORS[error.message];
     if (code === "signin") redirect(signInUrl(`/listings/${listingId}`));
     if (!code) console.error("start_deal failed:", error.message);

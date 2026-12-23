@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Avatar } from "@/components/Avatar";
 import { BuyNew } from "@/components/BuyNew";
 import { ListingGrid } from "@/components/ListingCard";
+import { BuyerOffer, SellerOffers } from "@/components/Offers";
 import { ProofUpload } from "@/components/ProofUpload";
 import { ProofViewer } from "@/components/ProofViewer";
 import { Rating } from "@/components/Rating";
@@ -22,6 +23,7 @@ import {
   type ShopLinks,
 } from "@/lib/catalog";
 import { pluginImageUrl } from "@/lib/images";
+import { offerPrice, usableOffer, type Offer } from "@/lib/offers";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/supabase/user";
 import { buyerFeeNote } from "@/lib/transfer-fee";
@@ -32,6 +34,10 @@ const BUY_ERRORS: Record<string, string> = {
   unavailable: "Someone just reserved this license. It may come back if their purchase is cancelled.",
   own: "This is your own listing.",
   unknown: "Something went wrong. Please try again.",
+  "offer-amount": "Your offer must be at least half the listed price, and below it.",
+  "offer-open": "You already have an offer open on this listing.",
+  "offer-none-left": "You've used your 2 offers on this listing.",
+  "offer-answer": "This offer can't be answered any more: it expired, or the license is reserved.",
 };
 
 // generateMetadata and the page both need it: one database query per request, not two.
@@ -147,6 +153,24 @@ export default async function ListingPage({
         .in("status", ["requested", "paid"])
         .maybeSingle()
     : { data: null };
+  // RLS: the seller gets every offer on the listing, a buyer only their own. Null (and no offer
+  // block at all) if the query fails.
+  const { data: offers } = user
+    ? await supabase
+        .from("offers")
+        .select("*")
+        .eq("listing_id", listing.id)
+        .order("id", { ascending: false })
+        .returns<Offer[]>()
+    : { data: [] };
+  const { data: offerBuyers } =
+    isSeller && offers?.length
+      ? await supabase
+          .from("profiles")
+          .select("id, username")
+          .in("id", [...new Set(offers.map((o) => o.buyer_id))])
+      : { data: null };
+  const myOffer = user ? usableOffer(offers, user.id) : null;
   const feeNote = developer ? buyerFeeNote(developer) : null;
 
   return (
@@ -277,11 +301,19 @@ export default async function ListingPage({
               <p className="notice notice-error">
                 Choose a username in{" "}
                 <Link href={`/account?next=/listings/${listing.id}/buy`}>My account</Link> before
-                buying.
+                buying or making an offer.
               </p>
             )}
             {typeof buyError === "string" && BUY_ERRORS[buyError] && (
               <p className="notice notice-error">{BUY_ERRORS[buyError]}</p>
+            )}
+            {isSeller && offers && (
+              <SellerOffers
+                listing={listing}
+                offers={offers}
+                usernames={new Map(offerBuyers?.map((p) => [p.id, p.username]))}
+                canAccept={listing.status === "active"}
+              />
             )}
             {isSeller && listing.status === "active" && (
               <ShareButton {...share} label="Share my listing" className="btn btn-primary btn-lg" />
@@ -335,8 +367,22 @@ export default async function ListingPage({
                   href={user ? `/listings/${listing.id}/buy` : signInUrl(`/listings/${listing.id}/buy`)}
                   className="btn btn-primary btn-lg"
                 >
-                  {user ? "Buy with PayPal" : "Sign in to buy"}
+                  {!user
+                    ? "Sign in to buy"
+                    : myOffer
+                      ? `Buy for ${formatPrice(offerPrice(listing.price_eur, myOffer))}`
+                      : "Buy with PayPal"}
                 </Link>
+                {offers && (
+                  <div id="offer" className="buyer-offer">
+                    <BuyerOffer
+                      listing={listing}
+                      offers={offers}
+                      signedIn={Boolean(user)}
+                      open={buyError === "offer-amount"}
+                    />
+                  </div>
+                )}
                 <Link
                   href={user ? `/listings/${listing.id}/messages` : signInUrl(`/listings/${listing.id}/messages`)}
                   className="btn btn-lg"

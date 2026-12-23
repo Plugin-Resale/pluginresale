@@ -20,7 +20,7 @@ export default function TermsPage() {
       <h1 className="page-title" id="en">
         Terms of Service
       </h1>
-      <p className="lead">Last updated 1 December 2026.</p>
+      <p className="lead">Last updated 23 December 2026.</p>
       <p className="lang-switch">
         <a href="#fr" lang="fr">
           Version française ↓
@@ -105,6 +105,12 @@ export default function TermsPage() {
         The listed price includes any license transfer fee the developer charges: the seller
         pays it. The only exception is a developer that bills its fee to the buyer directly, in
         which case the listing says so.
+      </p>
+      <p>
+        A buyer can offer a lower price, from half the listed price. The seller is free to accept
+        or decline within 3 days. An accepted offer lets that buyer buy at that price for 48
+        hours. It doesn&apos;t oblige them to buy and doesn&apos;t reserve the license: until they
+        confirm the purchase, the listing stays on sale and someone else can buy it.
       </p>
       <p>
         Before paying, the buyer must check the transfer conditions with the developer (see
@@ -271,7 +277,7 @@ export default function TermsPage() {
 
       <section id="fr" lang="fr" className="legal-fr">
         <h1 className="page-title">Conditions générales d&apos;utilisation</h1>
-        <p className="lead">Dernière mise à jour : 1er décembre 2026.</p>
+        <p className="lead">Dernière mise à jour : 23 décembre 2026.</p>
         <p className="lang-switch">
           <a href="#en" lang="en">
             English version ↑
@@ -367,6 +373,14 @@ export default function TermsPage() {
           Le prix affiché inclut les éventuels frais de transfert de licence facturés par
           l&apos;éditeur : c&apos;est le vendeur qui les paie. Seule exception : un éditeur qui
           facture ces frais directement à l&apos;acheteur, ce que l&apos;annonce indique alors.
+        </p>
+        <p>
+          Un acheteur peut proposer un prix inférieur, à partir de la moitié du prix affiché. Le
+          vendeur est libre d&apos;accepter ou de refuser dans un délai de 3 jours. Une offre
+          acceptée permet à cet acheteur d&apos;acheter à ce prix pendant 48 heures. Elle ne
+          l&apos;oblige pas à acheter et ne réserve pas la licence : tant qu&apos;il n&apos;a pas
+          confirmé l&apos;achat, l&apos;annonce reste en vente et une autre personne peut
+          l&apos;acheter.
         </p>
         <p>
           Avant de payer, l&apos;acheteur doit vérifier les conditions de transfert auprès de

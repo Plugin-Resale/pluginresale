@@ -4,6 +4,7 @@ import Link from "@/components/Link";
 import { formatPrice, type ListingCard } from "@/lib/catalog";
 import { DEAL_STATUS_LABELS, type Deal } from "@/lib/deals";
 import type { Message } from "@/lib/messages";
+import { formatDeadline, isLive, type Offer } from "@/lib/offers";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/supabase/user";
 import { deleteAlert } from "./actions";
@@ -35,7 +36,15 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
     .select("*")
     .order("created_at", { ascending: false })
     .returns<Deal[]>();
-  const dealListingIds = [...new Set((deals ?? []).map((d) => d.listing_id))];
+  // RLS returns only offers the user made or received.
+  const { data: allOffers } = await supabase
+    .from("offers")
+    .select("*")
+    .gt("expires_at", new Date().toISOString())
+    .order("id", { ascending: false })
+    .returns<Offer[]>();
+  const offers = (allOffers ?? []).filter(isLive);
+  const dealListingIds = [...new Set([...(deals ?? []), ...offers].map((d) => d.listing_id))];
   const { data: dealListings } = dealListingIds.length
     ? await supabase
         .from("listing_cards")
@@ -146,6 +155,30 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
           <p className="muted">You haven&apos;t listed anything yet.</p>
         )}
       </section>
+
+      {offers.length > 0 && (
+        <section className="card account-section">
+          <h2 className="account-title">Offers</h2>
+          <ul className="my-listings">
+            {offers.map((o) => (
+              <li key={o.id}>
+                <Link href={`/listings/${o.listing_id}#offer`}>{titleOf(o.listing_id)}</Link>
+                <span className="price">{formatPrice(o.amount_eur)}</span>
+                <span className="muted">
+                  {o.seller_id === user.id
+                    ? o.status === "accepted"
+                      ? "Accepted, they can buy"
+                      : "Answer"
+                    : o.status === "accepted"
+                      ? "Accepted, buy"
+                      : "Seller can answer"}{" "}
+                  before {formatDeadline(o.expires_at)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {[
         { title: "My sales", items: sales, empty: "No sales yet." },
