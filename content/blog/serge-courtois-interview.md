@@ -3,6 +3,7 @@ title: "Serge Courtois on mixing Alec Benjamin and Riton, his Pro-Q 3 habit and 
 description: Los Angeles mixing engineer Serge Courtois talks about going from jazz drums to Berklee and LA, his first hour on a new mix, the immersive mixes of Avril Lavigne's Let Go, the five plugins on every session, and why new tools rarely beat a proven setup.
 date: 2026-11-12
 image: /blog/serge-courtois-interview/portrait.jpg
+focus: 50% 20%
 ---
 
 Serge Courtois is a mixing engineer working between Los Angeles and Luxembourg. A classically trained pianist turned jazz drummer, he double-majored in drum set performance and music production and engineering at Berklee before moving to LA. His credits include Alec Benjamin's *Narrated for You*, Riton's hit "Friday", Ian Asher's music, and the immersive mixes for the 20th anniversary of Avril Lavigne's *Let Go*. He also makes plugins under the name Mountainroad DSP.

@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# blog thumbnails, generated at build time by scripts/blog-thumbs.mjs
+/public/blog-thumbs/
+/content/blog/thumbs.json

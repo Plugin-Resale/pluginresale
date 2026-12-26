@@ -3,6 +3,7 @@ title: "Emilie Daelemans on hybrid mastering, analog compression and keeping the
 description: Paris-area mastering engineer Emilie Daelemans talks about assisting Josh Bonati in Brooklyn, her hybrid chain and why compression stays analog, the plugins she relies on, and how being a drummer shapes the way she masters.
 date: 2026-11-03
 image: /blog/emilie-daelemans-interview/portrait.jpg
+focus: 50% 5%
 ---
 
 Emilie Daelemans is a mastering engineer based in Maisons-Alfort, just outside Paris. She interned with Josh Bonati in New York and spent several years at Studio Ferber in Paris, first as an intern and then as an assistant, before setting up her own studio. She has mastered records for Agar Agar, Mocky, Bonnie Banane and Flavien Berger, and she is a musician herself, with her project Lianor.

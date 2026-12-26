@@ -3,6 +3,7 @@ title: "Grégoire Chauvot on the Atmos Tree, recording cities in 7.0.2 and build
 description: Film sound editor Grégoire Chauvot talks about the Atmos Tree, the nine-microphone 7.0.2 array he designed with Mélia Roger and Antoine Martin for HAL Audio, recording Urban Atmos in Paris and Zurich, the editing work behind a sound library, and the tools he can't do without: HAL Cut-it 2, Soundminer and iZotope RX.
 date: 2026-12-26
 image: /blog/gregoire-chauvot-interview/lyon-opera.jpg
+focus: 50% 62%
 ---
 
 Grégoire Chauvot is a French field-recordist and sound editor for film and series, trained at La Fémis. With sound artist Mélia Roger and HAL developer Antoine Martin, he designed the Atmos Tree, a nine-microphone array built to record ambiences natively in 7.0.2, the Dolby Atmos bed format used in cinema. The tree was developed for HAL Audio, the software and sound library brand of the Paris post-production company Polyson, and recorded its immersive libraries: Urban Atmos, Forest Atmos and Public Spaces Atmos.

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { ListingGrid } from "@/components/ListingCard";
+import { PostGrid } from "@/components/PostCard";
+import { getAllPosts } from "@/lib/blog";
 import { CATEGORIES, type ListingCard } from "@/lib/catalog";
 import { createAnonClient } from "@/lib/supabase/anon";
 
@@ -70,7 +72,7 @@ const STEPS = [
 
 export default async function Home() {
   const supabase = createAnonClient();
-  const [{ data: listings }, { data: developers }] = await Promise.all([
+  const [{ data: listings }, { data: developers }, posts] = await Promise.all([
     supabase
       .from("listing_cards")
       .select("*")
@@ -83,7 +85,20 @@ export default async function Home() {
       .select("name, slug")
       .in("slug", ["fabfilter", "soundtoys", "izotope", "waves", "native-instruments", "arturia"])
       .order("name"),
+    getAllPosts(),
   ]);
+
+  // The 3 latest blog posts, with the name of the developer a brand guide is about.
+  const latest = posts.slice(0, 3);
+  const postDevelopers = [...new Set(latest.flatMap((post) => post.developer ?? []))];
+  const names: Record<string, string> = {};
+  if (postDevelopers.length > 0) {
+    const { data } = await supabase
+      .from("developers")
+      .select("name, slug")
+      .in("slug", postDevelopers);
+    for (const d of data ?? []) names[d.slug] = d.name;
+  }
 
   return (
     <main>
@@ -201,6 +216,18 @@ export default async function Home() {
           ))}
         </ul>
       </section>
+
+      {latest.length > 0 && (
+        <section className="container home-section">
+          <div className="section-head">
+            <h2 className="h2">From the blog</h2>
+            <Link href="/blog" className="more-link">
+              All articles →
+            </Link>
+          </div>
+          <PostGrid posts={latest} developerNames={names} compact />
+        </section>
+      )}
     </main>
   );
 }

@@ -3,6 +3,7 @@ title: "Globe Audio Mastering (Alexis Bardinet & Lorenzo Bassaletti) on 25 years
 description: Bordeaux mastering engineers Alexis Bardinet and Lorenzo Bassaletti of Globe Audio Mastering talk about mastering from DAT to streaming, working with artists in the room, custom-modified gear, loudness, what makes a mix hard to master, and the handful of plugins that complete their analog chain.
 date: 2026-11-14
 image: /blog/globe-audio-interview/portrait.jpg
+focus: 50% 0%
 ---
 
 Globe Audio Mastering has been mastering records in Bordeaux since 1999. Alexis Bardinet founded it with Bertrand Reboulleau, and Lorenzo Bassaletti joined the studio in 2021. Their credits include Youssou N'Dour, Arthur H, Francis Cabrel, SCH, Salif Keita, Ibrahim Maalouf and Katia & Marielle Labèque, as well as the soundtracks of the films *Les Misérables* and *La Tortue Rouge* (*The Red Turtle*), and their masters have earned many Gold, Platinum and Diamond records over the years. Most of their work is still done in the room with the artist, on a chain of 15 to 20 machines, four Studer tape recorders among them.

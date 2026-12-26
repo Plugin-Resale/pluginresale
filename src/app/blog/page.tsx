@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "@/components/Link";
-import { formatPostDate, getAllPosts } from "@/lib/blog";
+import { PostGrid } from "@/components/PostCard";
+import { getAllPosts } from "@/lib/blog";
+import { createAnonClient } from "@/lib/supabase/anon";
 
 // Regenerated every 10 minutes at most: a post scheduled for today appears within that, without
 // a redeploy, and the page is served from the CDN in between.
@@ -16,8 +17,21 @@ export const metadata: Metadata = {
 export default async function BlogPage() {
   const posts = await getAllPosts();
 
+  // Brand names for the cards of the guides that have no photo.
+  const developerNames: Record<string, string> = {};
+  const slugs = [...new Set(posts.flatMap((post) => (post.developer ? [post.developer] : [])))];
+  if (slugs.length > 0) {
+    const { data } = await createAnonClient()
+      .from("developers")
+      .select("name, slug")
+      .in("slug", slugs);
+    for (const row of (data ?? []) as { name: string; slug: string }[]) {
+      developerNames[row.slug] = row.name;
+    }
+  }
+
   return (
-    <main className="narrow narrow-wide page blog-page">
+    <main className="container page blog-index">
       <p className="eyebrow">Blog</p>
       <h1 className="page-title">Guides for buying and selling used plugins</h1>
       <p className="lead">
@@ -27,21 +41,7 @@ export default async function BlogPage() {
       {posts.length === 0 ? (
         <p className="empty">No articles yet.</p>
       ) : (
-        <ul className="post-list">
-          {posts.map((post) => (
-            <li key={post.slug}>
-              <Link href={`/blog/${post.slug}`} className="post-card">
-                <span className="post-meta">
-                  <time dateTime={post.date}>{formatPostDate(post.date)}</time> ·{" "}
-                  {post.readingMinutes} min read
-                </span>
-                <span className="post-card-title">{post.title}</span>
-                <span className="post-card-desc">{post.description}</span>
-                <span className="more-link">Read the article →</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <PostGrid posts={posts} developerNames={developerNames} eagerCount={3} />
       )}
     </main>
   );

@@ -451,22 +451,53 @@ main {
   width: 100%;
 }
 
-.post-list {
+/* Blog index: wider than an article, narrower than the full container. */
+.blog-index {
+  max-width: 1040px;
+}
+
+.post-grid {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+@media (min-width: 600px) {
+  .post-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .post-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Home page: one column, then all three side by side. */
+@media (min-width: 600px) {
+  .post-grid-compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .post-grid-compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .post-card {
+  height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 24px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
+  overflow: hidden;
   text-decoration: none;
 }
 
@@ -474,16 +505,86 @@ main {
   border-color: var(--ink);
 }
 
+/* Same 3:2 frame with or without a photo, so a grid row lines up. */
+.post-thumb {
+  flex: none;
+  aspect-ratio: 3 / 2;
+  padding: 16px;
+  background: var(--ink);
+  color: var(--ground);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.post-thumb-kind {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c9c3b6;
+}
+
+.post-thumb-name {
+  font-family: var(--font-display), sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.post-thumb-image {
+  position: relative;
+  padding: 0;
+  display: block;
+}
+
+/* Photos come in every shape: fill the frame, keep the upper part where faces usually are. */
+.post-thumb-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.post-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 20px;
+}
+
 .post-card-title {
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .post-card-desc {
   color: var(--muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.post-grid-compact .post-card-desc {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* Keeps "Read the article" at the bottom of every card in a row. */
+.post-card .more-link {
+  margin-top: auto;
+  padding-top: 4px;
 }
 
 .post-meta {
