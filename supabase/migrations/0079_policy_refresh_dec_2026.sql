@@ -98,6 +98,6 @@ update public.developers set
 where slug = 'celemony';
 
 update public.developers set
-  restrictions = 'A software license can be transferred only once. Free promotional items and Custom Shop purchases made with Gear Credits can''t be transferred. Hardware transfers at no cost the first time, together with its bundled software; later hardware transfers need a License Transfer Credit and no longer include the bundled software.',
+  restrictions = 'A software license can be transferred only once. Free promotional items and Custom Shop purchases made with Gear Credits can''t be transferred. Hardware transfers at no cost the first time, together with its bundled software. Later hardware transfers need a License Transfer Credit and no longer include the bundled software.',
   last_verified = '2026-12-27'
 where slug = 'ik-multimedia';
