@@ -80,7 +80,7 @@ async function notifyPriceDrop(listingId: number) {
         subject: `Price drop: ${title} now ${price}`,
         html:
           `<h2>${escapeHtml(title)} is now ${price}</h2>` +
-          `<p>The seller lowered the price of this used license from ` +
+          `<p>The seller lowered the price of this second-hand license from ` +
           `${formatPrice(drop.old_price)} to ${price}.</p>` +
           emailButton(`${origin}/listings/${listingId}`, "See the listing") +
           `<p style="color:#55545C;font-size:13px">You get this email because you set an alert ` +

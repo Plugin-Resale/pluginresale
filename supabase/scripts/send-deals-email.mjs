@@ -112,10 +112,10 @@ const card = (l) => {
   </td></tr>`;
 };
 
-const subject = option("subject") ?? `${picked.length} used plugin deals: ${productName(picked[0])} for ${euros(picked[0].price_eur)}`;
+const subject = option("subject") ?? `${picked.length} second-hand plugin deals: ${productName(picked[0])} for ${euros(picked[0].price_eur)}`;
 const intro =
   option("intro") ??
-  "Here are the best prices on used plugin licenses right now on Plugin Resale. Each one is sold by its owner: you pay them directly with PayPal Goods & Services, and the license is transferred to your account by the developer.";
+  "Here are the best prices on second-hand plugin licenses right now on Plugin Resale. Each one is sold by its owner: you pay them directly with PayPal Goods & Services, and the license is transferred to your account by the developer.";
 
 const html = (token) => `<!doctype html>
 <html><body style="margin:0;padding:24px 12px;background:#F2EFE8;font-family:Arial,Helvetica,sans-serif;color:#17171B">
@@ -124,11 +124,11 @@ const html = (token) => `<!doctype html>
   <tr><td style="padding:0 0 20px;font-size:15px;line-height:1.5">${escapeHtml(intro)}</td></tr>
   ${picked.map(card).join("")}
   <tr><td style="padding:4px 0 24px">
-    <a href="${ORIGIN}/browse?utm_source=deals-email" style="display:inline-block;padding:12px 20px;background:#C2410C;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600">See all used licenses</a>
+    <a href="${ORIGIN}/browse?utm_source=deals-email" style="display:inline-block;padding:12px 20px;background:#C2410C;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600">See all second-hand licenses</a>
   </td></tr>
   <tr><td style="font-size:12px;line-height:1.5;color:#55545C;border-top:1px solid #D9D4C9;padding-top:14px">
     Prices and availability as of today: a license can be reserved or sold at any time. New prices are the lowest we saw at each developer: its sale price when it had one, else its list price.<br><br>
-    You get this email because you ticked "Email me good deals on used plugins" on Plugin Resale. We send it twice a month at most.
+    You get this email because you asked for our good deals email on Plugin Resale. We send it twice a month at most.
     <a href="${ORIGIN}/unsubscribe?t=${token}" style="color:#55545C">Unsubscribe</a><br><br>
     Plugin Resale, SAS Boring Vic, contact@pluginresale.com
   </td></tr>

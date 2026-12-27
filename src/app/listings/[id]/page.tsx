@@ -58,11 +58,11 @@ export async function generateMetadata({ params }: PageProps<"/listings/[id]">):
   const listing = await getListing((await params).id);
   if (!listing) return {};
   const name = productName(listing.developer_name, listing.plugin_name);
-  // "Used ..." is what people type into Google ("used pro-q 3", "second hand soothe2").
+  // "Second-hand ..." is the wording Victor chose (27 Dec 2026), the description keeps "used" too.
   const saving = savingPercent(listing.price_eur, listing);
-  const title = `Used ${name} license for ${formatPrice(listing.price_eur)}`;
+  const title = `Second-hand ${name} license for ${formatPrice(listing.price_eur)}`;
   const description =
-    `Second-hand ${name} license for ${formatPrice(listing.price_eur)}` +
+    `Used ${name} license for ${formatPrice(listing.price_eur)}` +
     (saving !== null ? `, ${saving}% less than new` : "") +
     `, sold by @${listing.seller_username}. Pay the seller directly with PayPal, no commission.`;
   return {
@@ -122,7 +122,7 @@ export default async function ListingPage({
     title: `${title} for ${price}`,
     text: isSeller
       ? `I'm selling my ${title} license for ${price} on Plugin Resale`
-      : `${title}, used license for ${price} on Plugin Resale`,
+      : `${title}, second-hand license for ${price} on Plugin Resale`,
   };
 
   // Lets Google show the price and availability under the link in search results.
@@ -220,7 +220,7 @@ export default async function ListingPage({
             <>
               {" "}
               <Link href={`/developers/${listing.developer_slug}/${plugin.slug}`}>
-                See other used {listing.plugin_name} licenses
+                See other second-hand {listing.plugin_name} licenses
               </Link>
             </>
           )}
@@ -328,7 +328,7 @@ export default async function ListingPage({
                 {isSeller && saving === null && (
                   <p className="new-price-source">
                     Only you see this: your price is close to or above what the plugin costs new,
-                    so buyers have little reason to choose a used license.
+                    so buyers have little reason to choose a second-hand license.
                   </p>
                 )}
               </div>
