@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { safeNext } from "@/lib/next-path";
 import { getCurrentUser } from "@/lib/supabase/user";
 import { signInWithGoogle } from "./actions";
+import { SourceField } from "@/components/SourceCapture";
 import { SignInForm } from "./SignInForm";
 
 // Google refuses to sign in inside the Instagram / Facebook / TikTok in-app browsers.
@@ -63,6 +64,7 @@ export default async function SignInPage({
         ) : (
           <form action={signInWithGoogle}>
             {next && <input type="hidden" name="next" value={next} />}
+            <SourceField />
             <button className="btn btn-block btn-google" type="submit">
               <svg
                 width="18"

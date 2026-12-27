@@ -102,6 +102,7 @@ export async function claimDealReminders() {
 // the email for good; when past deals, messages or reviews still point to the profile, the
 // database refuses it, so the email is replaced instead and the account banned from signing in.
 export async function removeAuthUser(userId: string) {
+  await admin.from("signup_sources").delete().eq("user_id", userId);
   const { error } = await admin.auth.admin.deleteUser(userId);
   if (!error) return;
 
@@ -145,4 +146,40 @@ export async function takeSignInNext(email: string) {
   }
   if (!data || Date.now() - new Date(data.created_at).getTime() > SIGN_IN_NEXT_TTL_MS) return null;
   return data.next;
+}
+
+// Where the visit came from, kept by email until the sign-in link is opened (migration 0080),
+// for the same reason as the page to return to: the link often opens in another browser.
+export async function saveSignInSource(email: string, source: string) {
+  const { error } = await admin
+    .from("sign_in_sources")
+    .upsert({ email, source, created_at: new Date().toISOString() });
+  if (error) console.error("saveSignInSource failed:", error.message);
+
+  await admin
+    .from("sign_in_sources")
+    .delete()
+    .lt("created_at", new Date(Date.now() - SIGN_IN_NEXT_TTL_MS).toISOString());
+}
+
+export async function takeSignInSource(email: string) {
+  const { data, error } = await admin
+    .from("sign_in_sources")
+    .delete()
+    .eq("email", email)
+    .select("source")
+    .maybeSingle<{ source: string }>();
+  if (error) {
+    console.error("takeSignInSource failed:", error.message);
+    return null;
+  }
+  return data?.source ?? null;
+}
+
+// Written once per account: a later sign-in from somewhere else never replaces it.
+export async function recordSignupSource(userId: string, source: string) {
+  const { error } = await admin
+    .from("signup_sources")
+    .upsert({ user_id: userId, source }, { onConflict: "user_id", ignoreDuplicates: true });
+  if (error) console.error("recordSignupSource failed:", error.message);
 }

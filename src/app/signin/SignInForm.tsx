@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { SourceField } from "@/components/SourceCapture";
 import { sendMagicLink, type SignInState } from "./actions";
 
 export function SignInForm({ next }: { next?: string }) {
@@ -21,6 +22,7 @@ export function SignInForm({ next }: { next?: string }) {
   return (
     <form action={action}>
       {next && <input type="hidden" name="next" value={next} />}
+      <SourceField />
       <label className="label" htmlFor="email">
         Email
       </label>

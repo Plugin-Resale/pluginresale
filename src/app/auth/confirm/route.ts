@@ -1,7 +1,12 @@
 import type { EmailOtpType, User } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 import { OAUTH_NEXT_COOKIE, safeNext } from "@/lib/next-path";
-import { takeSignInNext } from "@/lib/supabase/admin";
+import { OAUTH_SOURCE_COOKIE, cleanSource } from "@/lib/signup-source";
+import {
+  recordSignupSource,
+  takeSignInNext,
+  takeSignInSource,
+} from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 // Target of the magic link email: verifies it and opens a session.
@@ -45,6 +50,15 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  // Where a new account came from (migration 0080), saved once. Google sign-in carries it in
+  // a cookie, the email link by email. The pending row is always consumed, new account or not.
+  const source =
+    cleanSource(request.cookies.get(OAUTH_SOURCE_COOKIE)?.value) ??
+    (user.email ? await takeSignInSource(user.email) : null);
+  const isNew =
+    Date.now() - new Date(user.created_at).getTime() < NEW_ACCOUNT_MS;
+  if (source && isNew) await recordSignupSource(user.id, source);
+
   // Back to what the user was doing before signing in (Sell, Buy, Message...), saved when
   // they asked for the link. New users set up their account first, then continue there.
   // Google sign-in keeps it in a cookie instead (same browser all the way).
@@ -79,7 +93,11 @@ export async function GET(request: NextRequest) {
   );
 }
 
+// An account counts as new for a day: the email link is asked for, then opened later.
+const NEW_ACCOUNT_MS = 24 * 60 * 60 * 1000;
+
 function clearOauthNext(response: NextResponse) {
   response.cookies.delete(OAUTH_NEXT_COOKIE);
+  response.cookies.delete(OAUTH_SOURCE_COOKIE);
   return response;
 }

@@ -3,7 +3,8 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { OAUTH_NEXT_COOKIE, safeNext } from "@/lib/next-path";
-import { saveSignInNext } from "@/lib/supabase/admin";
+import { OAUTH_SOURCE_COOKIE, cleanSource } from "@/lib/signup-source";
+import { saveSignInNext, saveSignInSource } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 export type SignInState = {
@@ -47,6 +48,8 @@ export async function sendMagicLink(
 
   const next = safeNext(formData.get("next"));
   if (next) await saveSignInNext(email, next);
+  const source = cleanSource(formData.get("source"));
+  if (source) await saveSignInSource(email, source);
 
   return { status: "sent", message: email };
 }
@@ -69,6 +72,18 @@ export async function signInWithGoogle(formData: FormData) {
     });
   } else {
     cookieStore.delete(OAUTH_NEXT_COOKIE);
+  }
+  const source = cleanSource(formData.get("source"));
+  if (source) {
+    cookieStore.set(OAUTH_SOURCE_COOKIE, source, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: true,
+      maxAge: 600,
+      path: "/",
+    });
+  } else {
+    cookieStore.delete(OAUTH_SOURCE_COOKIE);
   }
 
   const supabase = await createClient();

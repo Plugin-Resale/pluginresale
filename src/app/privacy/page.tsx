@@ -37,6 +37,11 @@ export default function PrivacyPage() {
           Terms.
         </li>
         <li>
+          <strong>Where you came from:</strong> when you create your account, the site or
+          campaign that brought you to Plugin Resale (for example &ldquo;youtube.com&rdquo;, a
+          partner&apos;s name, or &ldquo;direct&rdquo;). Nothing else about your visit.
+        </li>
+        <li>
           <strong>Listings:</strong> the plugin, version, price, description, the optional
           screenshot of your license, and the PayPal email you enter when selling.
         </li>
@@ -80,6 +85,11 @@ export default function PrivacyPage() {
           <strong>Trust and safety</strong> — public ratings and reviews, handling reports,
           preventing fraud and abuse, security logs: our legitimate interest in running a
           trustworthy marketplace (art. 6(1)(f)).
+        </li>
+        <li>
+          <strong>Knowing what brings people here</strong> — the site or campaign a new account
+          came from: our legitimate interest in knowing which partnerships are worth it
+          (art. 6(1)(f)).
         </li>
         <li>
           <strong>Legal obligations</strong> — keeping the identification data French law
@@ -139,7 +149,10 @@ export default function PrivacyPage() {
       <h2>5. Cookies</h2>
       <p>
         We use one strictly necessary cookie to keep you signed in. It&apos;s required for the
-        site to work and doesn&apos;t need your consent under EU law. Our fonts are served from
+        site to work and doesn&apos;t need your consent under EU law. While a tab stays open,
+        your browser also remembers which site or campaign brought you here, so we can note it
+        if you create an account; it is erased when you close the tab and is not used to follow
+        you. Our fonts are served from
         our own site, not from a third party. If we ever add advertising or analytics that use
         non-essential cookies, we&apos;ll ask for your consent first and update this page.
       </p>
@@ -258,6 +271,11 @@ export default function PrivacyPage() {
             laquelle vous avez accepté nos conditions.
           </li>
           <li>
+            <strong>Votre provenance :</strong> à la création de votre compte, le site ou la
+            campagne qui vous a amené sur Plugin Resale (par exemple « youtube.com », le nom
+            d&apos;un partenaire ou « direct »). Rien d&apos;autre sur votre visite.
+          </li>
+          <li>
             <strong>Annonces :</strong> le plugin, la version, le prix, la description, la
             capture facultative de votre licence et l&apos;email PayPal que vous indiquez pour
             vendre.
@@ -303,6 +321,11 @@ export default function PrivacyPage() {
             <strong>Confiance et sécurité</strong> — notes et avis publics, traitement des
             signalements, prévention de la fraude et des abus, journaux de sécurité : notre
             intérêt légitime à faire fonctionner une plateforme fiable (art. 6.1.f).
+          </li>
+          <li>
+            <strong>Savoir ce qui amène les visiteurs</strong> — le site ou la campagne d&apos;où
+            vient un nouveau compte : notre intérêt légitime à savoir quels partenariats en valent
+            la peine (art. 6.1.f).
           </li>
           <li>
             <strong>Obligations légales</strong> — conservation des données d&apos;identification
@@ -367,7 +390,10 @@ export default function PrivacyPage() {
         <p>
           Nous utilisons un seul cookie, strictement nécessaire, pour vous garder connecté. Il est
           indispensable au fonctionnement du site et ne nécessite pas votre consentement en
-          droit européen. Nos polices de caractères sont servies depuis notre propre site, et non
+          droit européen. Tant qu&apos;un onglet reste ouvert, votre navigateur retient aussi le
+          site ou la campagne qui vous a amené ici, pour que nous puissions le noter si vous
+          créez un compte ; cette information est effacée à la fermeture de l&apos;onglet et ne
+          sert pas à vous suivre. Nos polices de caractères sont servies depuis notre propre site, et non
           par un tiers. Si nous ajoutons un jour de la publicité ou des statistiques utilisant des
           cookies non essentiels, nous vous demanderons d&apos;abord votre consentement et
           mettrons cette page à jour.
