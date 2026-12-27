@@ -1,17 +1,11 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { addAlert, withAlert } from "@/lib/alerts";
 import { safeNext, signInUrl } from "@/lib/next-path";
 import { createClient } from "@/lib/supabase/server";
 
-// Back to the search the alert was set from, with ?alert=set|error for the notice.
-function withAlert(path: string, value: "set" | "error") {
-  const url = new URL(path, "https://www.pluginresale.com");
-  url.searchParams.set("alert", value);
-  return `${url.pathname}${url.search}`;
-}
-
-// "Alert me": email this user when someone lists the plugin (listing_alerts, migration 0038).
+// "Alert me": email this user when someone lists the plugin, then back to where they were.
 export async function createAlert(formData: FormData) {
   const back = safeNext(formData.get("back")) ?? "/browse";
   const pluginId = Number(formData.get("plugin_id"));
@@ -21,13 +15,8 @@ export async function createAlert(formData: FormData) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) redirect(signInUrl(back));
+  // Signed out: /alerts/new sets the alert once they are signed in, so they never click twice.
+  if (!user) redirect(signInUrl(`/alerts/new?plugin=${pluginId}&back=${encodeURIComponent(back)}`));
 
-  const { error } = await supabase.from("listing_alerts").insert({ plugin_id: pluginId });
-  // 23505: this alert already exists, which is what the user wanted anyway.
-  if (error && error.code !== "23505") {
-    console.error("listing alert insert failed:", error.message);
-    redirect(withAlert(back, "error"));
-  }
-  redirect(withAlert(back, "set"));
+  redirect(withAlert(back, (await addAlert(supabase, pluginId)) ? "set" : "error"));
 }

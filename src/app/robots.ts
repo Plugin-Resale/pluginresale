@@ -8,8 +8,8 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         // Private pages (/signin, /account, /sell, /deals, message threads) are kept out of Google
         // with a noindex tag instead: a page blocked here can still be indexed from links, since
-        // Google never gets to read its noindex. /auth/ only holds redirect handlers, no pages.
-        disallow: ["/auth/"],
+        // Google never gets to read its noindex. /auth/ and /alerts/ only hold redirect handlers, no pages.
+        disallow: ["/auth/", "/alerts/"],
       },
       // Meta AI training crawler: thousands of requests a day, used up most of the Vercel CPU quota
       // (Oct 2026). Link previews on Instagram/Facebook use facebookexternalhit, which stays allowed.

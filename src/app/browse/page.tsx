@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { ListingGrid } from "@/components/ListingCard";
 import { CATEGORIES, type Category, type ListingCard } from "@/lib/catalog";
 import { createClient } from "@/lib/supabase/server";
+import { AlertFinder } from "./AlertFinder";
 import { DeveloperFilter } from "./DeveloperFilter";
 import { FiltersDisclosure } from "./FiltersDisclosure";
 import { NoResults, type PluginLinks, type PluginMatch } from "./NoResults";
@@ -329,6 +330,11 @@ export default async function BrowsePage({ searchParams }: PageProps<"/browse">)
           <p className="notice notice-error">Something went wrong. Please try again.</p>
         )}
 
+        {/* An empty search has its own alerts (NoResults). */}
+        {(listings.length > 0 || !matches) && (
+          <AlertFinder back={pageHref(filters, filters.page)} />
+        )}
+
         {listings.length > 0 ? (
           <ListingGrid listings={listings} />
         ) : filters.q && matches ? (
@@ -365,6 +371,9 @@ export default async function BrowsePage({ searchParams }: PageProps<"/browse">)
             )}
           </nav>
         )}
+
+        {/* Again for those who went through the whole page without finding it. */}
+        {listings.length > 8 && <AlertFinder back={pageHref(filters, filters.page)} />}
       </div>
     </main>
   );

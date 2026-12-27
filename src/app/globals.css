@@ -2451,8 +2451,50 @@ img.avatar {
   font-size: 14px;
 }
 
-.no-results .alert-blocked {
+.alert-blocked {
+  margin: 0;
   font-size: 14px;
+}
+
+.alert-finder {
+  padding: 16px 20px;
+}
+
+.alert-finder-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.alert-finder h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.alert-finder p {
+  margin: 2px 0 0;
+  font-size: 14px;
+}
+
+.alert-finder-head form {
+  flex: 1 1 260px;
+  max-width: 420px;
+  margin: 0;
+}
+
+.alert-finder .alert-list,
+.alert-finder .alert-finder-none {
+  margin-top: 14px;
+}
+
+.alert-finder .alert-list li {
+  padding: 12px 0;
+}
+
+.alert-finder .alert-list li:last-child {
+  padding-bottom: 0;
 }
 
 @media (min-width: 700px) {
