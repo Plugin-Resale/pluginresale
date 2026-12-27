@@ -101,7 +101,7 @@ async function SellLanding({ here }: { here: string }) {
   );
 }
 
-type PluginRow = PluginOption & { image_path: string | null };
+type PluginRow = PluginOption & { image_path: string | null; new_price_eur: number | null };
 
 export default async function SellPage({ searchParams }: PageProps<"/sell">) {
   // ?plugin=<id>: arrived from "I own it, sell it" (Browse, empty result), plugin preselected.
@@ -141,17 +141,20 @@ export default async function SellPage({ searchParams }: PageProps<"/sell">) {
   const PAGE_SIZE = 1000;
   const plugins: PluginOption[] = [];
   const pluginImages: Record<number, string> = {};
+  // Same for the new price (migration 0077): only the plugins that have one.
+  const pluginNewPrices: Record<number, number> = {};
   for (let from = 0; ; from += PAGE_SIZE) {
     const { data: page, error } = await supabase
       .from("plugins")
-      .select("id, name, category, developer_id, image_path")
+      .select("id, name, category, developer_id, image_path, new_price_eur")
       .order("id")
       .range(from, from + PAGE_SIZE - 1)
       .returns<PluginRow[]>();
     if (error) throw error;
-    for (const { image_path, ...plugin } of page) {
+    for (const { image_path, new_price_eur, ...plugin } of page) {
       plugins.push(plugin);
       if (image_path) pluginImages[plugin.id] = image_path;
+      if (new_price_eur) pluginNewPrices[plugin.id] = Number(new_price_eur);
     }
     if (page.length < PAGE_SIZE) break;
   }
@@ -173,6 +176,7 @@ export default async function SellPage({ searchParams }: PageProps<"/sell">) {
       <SellForm
         plugins={plugins}
         pluginImages={pluginImages}
+        pluginNewPrices={pluginNewPrices}
         userId={user.id}
         developers={developers ?? []}
         defaultPaypalEmail={privateProfile?.paypal_email ?? undefined}

@@ -44,3 +44,6 @@ next-env.d.ts
 # blog thumbnails, generated at build time by scripts/blog-thumbs.mjs
 /public/blog-thumbs/
 /content/blog/thumbs.json
+
+# preview of the good deals email (supabase/scripts/send-deals-email.mjs)
+/deals-email-preview.html

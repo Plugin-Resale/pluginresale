@@ -1018,6 +1018,37 @@ main {
   background: #e8e4da;
 }
 
+/* Saving compared to the developer's new price (migration 0077). */
+.saving {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: middle;
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.new-price p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.new-price .saving {
+  margin: 0 8px 0 0;
+  font-size: 13px;
+}
+
+.new-price .new-price-source {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .btn-lg {
   min-height: 52px;
   font-size: 16px;

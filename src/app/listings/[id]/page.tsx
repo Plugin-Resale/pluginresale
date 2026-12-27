@@ -23,6 +23,7 @@ import {
   type ShopLinks,
 } from "@/lib/catalog";
 import { pluginImageUrl } from "@/lib/images";
+import { newPriceLabel, salePriceLabel, savingPercent } from "@/lib/new-price";
 import { offerPrice, usableOffer, type Offer } from "@/lib/offers";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/supabase/user";
@@ -57,8 +58,13 @@ export async function generateMetadata({ params }: PageProps<"/listings/[id]">):
   const listing = await getListing((await params).id);
   if (!listing) return {};
   const name = productName(listing.developer_name, listing.plugin_name);
-  const title = `${name} for ${formatPrice(listing.price_eur)}`;
-  const description = `Second-hand ${name} license, sold by @${listing.seller_username}.`;
+  // "Used ..." is what people type into Google ("used pro-q 3", "second hand soothe2").
+  const saving = savingPercent(listing.price_eur, listing);
+  const title = `Used ${name} license for ${formatPrice(listing.price_eur)}`;
+  const description =
+    `Second-hand ${name} license for ${formatPrice(listing.price_eur)}` +
+    (saving !== null ? `, ${saving}% less than new` : "") +
+    `, sold by @${listing.seller_username}. Pay the seller directly with PayPal, no commission.`;
   return {
     title,
     description,
@@ -86,9 +92,11 @@ export default async function ListingPage({
     getCurrentUser(),
     supabase
       .from("plugins")
-      .select("slug, thomann_url, pluginboutique_url")
+      .select("slug, thomann_url, pluginboutique_url, new_price_url, new_price_checked")
       .eq("id", listing.plugin_id)
-      .single<ShopLinks & { slug: string }>(),
+      .single<
+        ShopLinks & { slug: string; new_price_url: string | null; new_price_checked: string | null }
+      >(),
     supabase
       .from("developers")
       .select(DEVELOPER_COLUMNS)
@@ -172,6 +180,9 @@ export default async function ListingPage({
       : { data: null };
   const myOffer = user ? usableOffer(offers, user.id) : null;
   const feeNote = developer ? buyerFeeNote(developer) : null;
+  const newPrice = newPriceLabel(listing);
+  const salePrice = salePriceLabel(listing);
+  const saving = savingPercent(listing.price_eur, listing);
 
   return (
     <main className="container page">
@@ -296,6 +307,32 @@ export default async function ListingPage({
           <div className="card price-card">
             <span className="price price-lg">{formatPrice(listing.price_eur)}</span>
             <span className="muted listing-id">Listing #{listing.id}</span>
+            {newPrice && (
+              <div className="new-price">
+                <p>
+                  {saving !== null && <strong className="saving">-{saving}% vs new</strong>}
+                  New: {newPrice} at {listing.developer_name}
+                </p>
+                <p className="new-price-source">
+                  List price{salePrice && `, seen on sale at ${salePrice}`}
+                  {plugin?.new_price_checked && ` on ${formatDate(plugin.new_price_checked)}`}
+                  {plugin?.new_price_url && (
+                    <>
+                      {" · "}
+                      <a href={plugin.new_price_url} rel="nofollow noopener" target="_blank">
+                        source
+                      </a>
+                    </>
+                  )}
+                </p>
+                {isSeller && saving === null && (
+                  <p className="new-price-source">
+                    Only you see this: your price is close to or above what the plugin costs new,
+                    so buyers have little reason to choose a used license.
+                  </p>
+                )}
+              </div>
+            )}
             {feeNote && <p className="hint">{feeNote}</p>}
             {buyError === "username" && (
               <p className="notice notice-error">

@@ -1,11 +1,13 @@
 import Link from "@/components/Link";
 import { formatPrice, type ListingCard as Listing } from "@/lib/catalog";
 import { pluginImageUrl } from "@/lib/images";
+import { savingPercent } from "@/lib/new-price";
 import { Rating } from "./Rating";
 import { TransferBadge } from "./TransferBadge";
 
 export function ListingCard({ listing }: { listing: Listing }) {
   const image = listing.plugin_image_path;
+  const saving = listing.status === "active" ? savingPercent(listing.price_eur, listing) : null;
   return (
     <Link href={`/listings/${listing.id}`} className="listing-card">
       {image ? (
@@ -31,7 +33,10 @@ export function ListingCard({ listing }: { listing: Listing }) {
           </span>
         )}
         <div className="listing-row">
-          <span className="price">{formatPrice(listing.price_eur)}</span>
+          <span className="price">
+            {formatPrice(listing.price_eur)}
+            {saving !== null && <span className="saving">-{saving}% vs new</span>}
+          </span>
           {listing.status === "active" ? (
             <TransferBadge transferable={listing.transferable} />
           ) : (

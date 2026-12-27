@@ -12,7 +12,7 @@ export default function PrivacyPage() {
       <h1 className="page-title" id="en">
         Privacy Policy
       </h1>
-      <p className="lead">Last updated 23 December 2026.</p>
+      <p className="lead">Last updated 27 December 2026.</p>
       <p className="lang-switch">
         <a href="#fr" lang="fr">
           Version française ↓
@@ -70,7 +70,9 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Running the marketplace</strong> — your account, listings, purchases,
-          offers, messages, alerts and the emails a deal, offer, message or alert needs: to perform our
+          offers, messages, alerts and the emails a deal, offer, message or alert needs (including
+          an email when the price drops on a listing you wrote to the seller about, made an offer on
+          or set an alert for): to perform our
           contract with you
           (GDPR art. 6(1)(b)).
         </li>
@@ -230,7 +232,7 @@ export default function PrivacyPage() {
 
       <section id="fr" lang="fr" className="legal-fr">
         <h1 className="page-title">Politique de confidentialité</h1>
-        <p className="lead">Dernière mise à jour : 23 décembre 2026.</p>
+        <p className="lead">Dernière mise à jour : 27 décembre 2026.</p>
         <p className="lang-switch">
           <a href="#en" lang="en">
             English version ↑
@@ -292,7 +294,9 @@ export default function PrivacyPage() {
         <ul>
           <li>
             <strong>Fonctionnement de la plateforme</strong> — compte, annonces, achats,
-            offres, messages, alertes et emails nécessaires à une vente, une offre, un message ou une alerte :
+            offres, messages, alertes et emails nécessaires à une vente, une offre, un message ou une alerte
+            (y compris un email quand le prix baisse sur une annonce pour laquelle vous avez écrit au
+            vendeur, fait une offre ou posé une alerte) :
             exécution du contrat qui nous lie (art. 6.1.b du RGPD).
           </li>
           <li>

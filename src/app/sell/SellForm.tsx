@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useId, useMemo, useState, type KeyboardEvent } from "react";
 import { ProofUpload } from "@/components/ProofUpload";
 import { TransferBadge } from "@/components/TransferBadge";
-import { CATEGORIES, FORMATS, type Category, type Developer } from "@/lib/catalog";
+import { CATEGORIES, FORMATS, formatPrice, type Category, type Developer } from "@/lib/catalog";
 import { pluginImageUrl } from "@/lib/images";
 import { sellerFeeNote } from "@/lib/transfer-fee";
 import { createListing, type SellState } from "./actions";
@@ -27,6 +27,7 @@ const normalize = (text: string) =>
 export function SellForm({
   plugins,
   pluginImages,
+  pluginNewPrices,
   userId,
   developers,
   defaultPaypalEmail,
@@ -34,6 +35,7 @@ export function SellForm({
 }: {
   plugins: PluginOption[];
   pluginImages: Record<number, string>;
+  pluginNewPrices: Record<number, number>;
   userId: string;
   developers: Developer[];
   defaultPaypalEmail?: string;
@@ -359,6 +361,13 @@ export function SellForm({
               defaultValue={values?.price}
             />
             {feeNote && <p className="hint">{feeNote}</p>}
+            {selected && pluginNewPrices[selected.plugin.id] && (
+              <p className="hint">
+                New, it costs about {formatPrice(Math.round(pluginNewPrices[selected.plugin.id]))}{" "}
+                at the developer&apos;s list price, before its own sales. Used licenses sell when
+                they are clearly cheaper.
+              </p>
+            )}
           </div>
         </div>
 

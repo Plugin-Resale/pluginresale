@@ -56,6 +56,26 @@ export async function claimPriceReminders() {
   return data as PriceReminder[];
 }
 
+export type PriceDrop = {
+  user_id: string;
+  old_price: number;
+  new_price: number;
+  developer_name: string;
+  plugin_name: string;
+};
+
+// Who to tell that a listing got cheaper (claim_price_drop, migration 0077): people with an
+// alert on the plugin, or who wrote to the seller or made an offer on the listing. Empty unless
+// the price fell at least 5% under the lowest price already announced, which it then becomes.
+export async function claimPriceDrop(listingId: number) {
+  const { data, error } = await admin.rpc("claim_price_drop", { p_listing_id: listingId });
+  if (error) {
+    console.error("claim_price_drop failed:", error.message);
+    return [];
+  }
+  return data as PriceDrop[];
+}
+
 export type DealReminder = {
   deal_id: number;
   listing_id: number;

@@ -1,0 +1,1044 @@
+[
+ {
+  "id": 1079,
+  "price": 199.0,
+  "currency": "EUR",
+  "sale_price": 59.0,
+  "url": "https://www.acustica-audio.com/shop",
+  "checked": "2026-12-08"
+ },
+ {
+  "id": 1164,
+  "price": 219.0,
+  "currency": "EUR",
+  "sale_price": 69.0,
+  "url": "https://www.acustica-audio.com/shop",
+  "checked": "2026-12-08"
+ },
+ {
+  "id": 1065,
+  "price": 149.0,
+  "currency": "EUR",
+  "sale_price": 65.0,
+  "url": "https://www.acustica-audio.com/shop",
+  "checked": "2026-12-08"
+ },
+ {
+  "id": 1161,
+  "price": 219.0,
+  "currency": "EUR",
+  "sale_price": 69.0,
+  "url": "https://www.acustica-audio.com/shop",
+  "checked": "2026-12-08"
+ },
+ {
+  "id": 1193,
+  "price": 199.0,
+  "currency": "EUR",
+  "sale_price": 79.0,
+  "url": "https://www.acustica-audio.com/shop",
+  "checked": "2026-12-08"
+ },
+ {
+  "id": 1030,
+  "price": 219.0,
+  "currency": "EUR",
+  "sale_price": 44.0,
+  "url": "https://www.acustica-audio.com/shop",
+  "checked": "2026-12-08"
+ },
+ {
+  "id": 1183,
+  "price": 199.0,
+  "currency": "EUR",
+  "sale_price": 59.0,
+  "url": "https://www.acustica-audio.com/shop",
+  "checked": "2026-12-08"
+ },
+ {
+  "id": 1026,
+  "price": 209.0,
+  "currency": "EUR",
+  "sale_price": 69.0,
+  "url": "https://www.acustica-audio.com/shop",
+  "checked": "2026-12-08"
+ },
+ {
+  "id": 1051,
+  "price": 219.0,
+  "currency": "EUR",
+  "sale_price": 79.0,
+  "url": "https://www.acustica-audio.com/shop",
+  "checked": "2026-12-08"
+ },
+ {
+  "id": 1177,
+  "price": 189.0,
+  "currency": "EUR",
+  "sale_price": 35.0,
+  "url": "https://www.acustica-audio.com/shop",
+  "checked": "2026-12-08"
+ },
+ {
+  "id": 1176,
+  "price": 299.0,
+  "currency": "EUR",
+  "sale_price": 79.0,
+  "url": "https://www.acustica-audio.com/shop",
+  "checked": "2026-12-08"
+ },
+ {
+  "id": 1200,
+  "price": 279,
+  "currency": "EUR",
+  "sale_price": 223,
+  "url": "https://www.ableton.com/en/shop/live/"
+ },
+ {
+  "id": 1201,
+  "price": 599,
+  "currency": "EUR",
+  "sale_price": 479,
+  "url": "https://www.ableton.com/en/shop/live/"
+ },
+ {
+  "id": 669,
+  "price": 149.0,
+  "currency": "USD",
+  "sale_price": 29.99,
+  "url": "https://www.waves.com/plugins/cla-2a-compressor-limiter"
+ },
+ {
+  "id": 23,
+  "price": 149.0,
+  "currency": "USD",
+  "sale_price": 29.99,
+  "url": "https://www.waves.com/plugins/cla-76-compressor-limiter"
+ },
+ {
+  "id": 829,
+  "price": 79.0,
+  "currency": "USD",
+  "sale_price": 29.99,
+  "url": "https://www.waves.com/plugins/electric-grand-80-piano"
+ },
+ {
+  "id": 904,
+  "price": 79.0,
+  "currency": "USD",
+  "sale_price": 29.99,
+  "url": "https://www.waves.com/plugins/torque"
+ },
+ {
+  "id": 6816,
+  "price": 179,
+  "currency": "USD",
+  "sale_price": 79,
+  "url": "https://mcdsp.ultracartstore.com/cgi-bin/UCEditor?merchantId=MCDSP&ADD=M-PI-ALN"
+ },
+ {
+  "id": 114,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": 25,
+  "url": "https://shop.celemony.com/cgi-bin/WebObjects/CelemonyShop.woa"
+ },
+ {
+  "id": 111,
+  "price": 699,
+  "currency": "EUR",
+  "sale_price": 649,
+  "url": "https://shop.celemony.com/cgi-bin/WebObjects/CelemonyShop.woa"
+ },
+ {
+  "id": 210,
+  "price": 199,
+  "currency": "USD",
+  "sale_price": 99,
+  "url": "https://kilohearts.com/products/phase_plant"
+ },
+ {
+  "id": 12,
+  "price": 199,
+  "currency": "USD",
+  "sale_price": 69,
+  "url": "https://www.soundtoys.com/product/echoboy/"
+ },
+ {
+  "id": 593,
+  "price": 99,
+  "currency": "USD",
+  "sale_price": 39,
+  "url": "https://www.soundtoys.com/product/phasemistress/"
+ },
+ {
+  "id": 6758,
+  "price": 475,
+  "currency": "EUR",
+  "sale_price": 369,
+  "url": "https://www.bestservice.com/en/chris_hein_ensemble_strings.html"
+ },
+ {
+  "id": 1723,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.sonarworks.com/soundid-reference/pricing"
+ },
+ {
+  "id": 1766,
+  "price": 175,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/50-series"
+ },
+ {
+  "id": 1875,
+  "price": 125,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/80-series"
+ },
+ {
+  "id": 1901,
+  "price": 75,
+  "currency": "USD",
+  "sale_price": 24.99,
+  "url": "https://www.plugin-alliance.com/products/800rb"
+ },
+ {
+  "id": 1882,
+  "price": 200,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/eq-200"
+ },
+ {
+  "id": 6803,
+  "price": 150,
+  "currency": "USD",
+  "sale_price": 29.99,
+  "url": "https://www.plugin-alliance.com/products/eq232d"
+ },
+ {
+  "id": 1765,
+  "price": 225,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/bx_console-amek-9099"
+ },
+ {
+  "id": 1847,
+  "price": 175,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/bx_console-focusrite-sc"
+ },
+ {
+  "id": 1873,
+  "price": 75,
+  "currency": "USD",
+  "sale_price": 29.99,
+  "url": "https://www.plugin-alliance.com/products/bx_rockergain100"
+ },
+ {
+  "id": 1866,
+  "price": 75,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/bx_rockrack-v3"
+ },
+ {
+  "id": 1868,
+  "price": 75,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/bx_subsynth"
+ },
+ {
+  "id": 1803,
+  "price": 125,
+  "currency": "USD",
+  "sale_price": 29.99,
+  "url": "https://www.plugin-alliance.com/products/bax-eq"
+ },
+ {
+  "id": 1808,
+  "price": 50,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/eq2"
+ },
+ {
+  "id": 1851,
+  "price": 125,
+  "currency": "USD",
+  "sale_price": 29.99,
+  "url": "https://www.plugin-alliance.com/products/mc77"
+ },
+ {
+  "id": 948,
+  "price": 115,
+  "currency": "USD",
+  "sale_price": 24.99,
+  "url": "https://www.plugin-alliance.com/products/eq4"
+ },
+ {
+  "id": 1838,
+  "price": 150,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/magnum-k"
+ },
+ {
+  "id": 35,
+  "price": 150,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/mastering-compressor"
+ },
+ {
+  "id": 1832,
+  "price": 140,
+  "currency": "USD",
+  "sale_price": 39.99,
+  "url": "https://www.plugin-alliance.com/products/metric-ab"
+ },
+ {
+  "id": 1850,
+  "price": 150,
+  "currency": "USD",
+  "sale_price": 24.99,
+  "url": "https://www.plugin-alliance.com/products/opticom-xla-3"
+ },
+ {
+  "id": 1785,
+  "price": 175,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/eq-250"
+ },
+ {
+  "id": 1781,
+  "price": 150,
+  "currency": "USD",
+  "sale_price": 29.99,
+  "url": "https://www.plugin-alliance.com/products/sbc"
+ },
+ {
+  "id": 1897,
+  "price": 200,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/soma"
+ },
+ {
+  "id": 1809,
+  "price": 75,
+  "currency": "USD",
+  "sale_price": 24.99,
+  "url": "https://www.plugin-alliance.com/products/svt-3pro"
+ },
+ {
+  "id": 1865,
+  "price": 75,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/svt-vr"
+ },
+ {
+  "id": 37,
+  "price": 175,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/bx_console-ssl-4000-e"
+ },
+ {
+  "id": 1575,
+  "price": 100,
+  "currency": "USD",
+  "sale_price": 19.99,
+  "url": "https://www.plugin-alliance.com/products/mpressor"
+ },
+ {
+  "id": 2952,
+  "price": 89,
+  "currency": "EUR",
+  "sale_price": 53,
+  "url": "https://www.toontrack.com/product/death-metal-ezx/"
+ },
+ {
+  "id": 982,
+  "price": 179,
+  "currency": "EUR",
+  "sale_price": 134,
+  "url": "https://www.toontrack.com/product/ezbass/"
+ },
+ {
+  "id": 3103,
+  "price": 89,
+  "currency": "EUR",
+  "sale_price": 53,
+  "url": "https://www.toontrack.com/product/kicks-snares-ezx/"
+ },
+ {
+  "id": 3131,
+  "price": 89,
+  "currency": "EUR",
+  "sale_price": 53,
+  "url": "https://www.toontrack.com/product/made-of-metal-ezx/"
+ },
+ {
+  "id": 3182,
+  "price": 89,
+  "currency": "EUR",
+  "sale_price": 53,
+  "url": "https://www.toontrack.com/product/modern-metal-ezx/"
+ },
+ {
+  "id": 6668,
+  "price": 79,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.arturia.com/products/software-effects/chorus-dimension-d/overview"
+ },
+ {
+  "id": 30,
+  "price": 699,
+  "currency": "USD",
+  "sale_price": null,
+  "url": "https://www.arturia.com/products/software-instruments/v-collection/overview"
+ },
+ {
+  "id": 244,
+  "price": 119.99,
+  "currency": "EUR",
+  "sale_price": 47.99,
+  "url": "https://www.gforcesoftware.com/product/minimonsta2/"
+ },
+ {
+  "id": 1924,
+  "price": 119.99,
+  "currency": "EUR",
+  "sale_price": 59.99,
+  "url": "https://www.gforcesoftware.com/product/oberheim-ob-x/"
+ },
+ {
+  "id": 1926,
+  "price": 119.99,
+  "currency": "EUR",
+  "sale_price": 59.99,
+  "url": "https://www.gforcesoftware.com/product/vsm-iv/"
+ },
+ {
+  "id": 404,
+  "price": 149,
+  "currency": "EUR",
+  "sale_price": 79,
+  "url": "https://pulsar.audio/eq-8200/"
+ },
+ {
+  "id": 405,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": 49,
+  "url": "https://pulsar.audio/poseidon/"
+ },
+ {
+  "id": 406,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": 39,
+  "url": "https://pulsar.audio/w495/"
+ },
+ {
+  "id": 6745,
+  "price": 499,
+  "currency": "EUR",
+  "sale_price": 99,
+  "url": "https://www.airmusictech.com/virtual-instruments/aiep3-complete/"
+ },
+ {
+  "id": 1516,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": 29,
+  "url": "https://www.airmusictech.com/virtual-instruments/xpand-2/"
+ },
+ {
+  "id": 233,
+  "price": 119,
+  "currency": "EUR",
+  "sale_price": 71,
+  "url": "https://d16.pl/drumazon2"
+ },
+ {
+  "id": 6753,
+  "price": 179,
+  "currency": "USD",
+  "sale_price": null,
+  "url": "https://mhsecure.com/products/software/MBCGII.html"
+ },
+ {
+  "id": 6667,
+  "price": 199,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.xlnaudio.com/products/addictive_trigger/bundles/addictive_trigger_drum_vault_bundle"
+ },
+ {
+  "id": 6725,
+  "price": 149,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.xlnaudio.com/products/life"
+ },
+ {
+  "id": 6717,
+  "price": 49,
+  "currency": "USD",
+  "sale_price": 45,
+  "url": "https://sonimus.com/products/aconsole"
+ },
+ {
+  "id": 47,
+  "price": 149,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://u-he.com/products/repro/"
+ },
+ {
+  "id": 1562,
+  "price": 139,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://neuraldsp.com/plugins/archetype-abasi"
+ },
+ {
+  "id": 347,
+  "price": 139,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://neuraldsp.com/plugins/archetype-cory-wong"
+ },
+ {
+  "id": 344,
+  "price": 154,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://neuraldsp.com/plugins/archetype-gojira"
+ },
+ {
+  "id": 6588,
+  "price": 139,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://neuraldsp.com/plugins/archetype-mateus-asato"
+ },
+ {
+  "id": 346,
+  "price": 179,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://neuraldsp.com/plugins/archetype-petrucci"
+ },
+ {
+  "id": 1559,
+  "price": 139,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://neuraldsp.com/plugins/archetype-plini"
+ },
+ {
+  "id": 6592,
+  "price": 119,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://neuraldsp.com/plugins/fortin-cali-suite"
+ },
+ {
+  "id": 6590,
+  "price": 119,
+  "currency": "EUR",
+  "sale_price": 83.3,
+  "url": "https://neuraldsp.com/plugins/mesa-boogie-mark-iic-suite"
+ },
+ {
+  "id": 6587,
+  "price": 119,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://neuraldsp.com/plugins/morgan-amps-suite"
+ },
+ {
+  "id": 6593,
+  "price": 119,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://neuraldsp.com/plugins/omega-ampworks-granophyre"
+ },
+ {
+  "id": 351,
+  "price": 119,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://neuraldsp.com/plugins/parallax"
+ },
+ {
+  "id": 350,
+  "price": 119,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://neuraldsp.com/plugins/soldano-slo-100"
+ },
+ {
+  "id": 6591,
+  "price": 119,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://neuraldsp.com/plugins/tone-king-imperial-mkii"
+ },
+ {
+  "id": 6798,
+  "price": 35,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://babyaud.io/i-heart-ny-parallel-compression-plugin"
+ },
+ {
+  "id": 278,
+  "price": 59,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://babyaud.io/parallel-aggressor-plugin"
+ },
+ {
+  "id": 280,
+  "price": 59,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://babyaud.io/super-vhs-multi-fx-plugin"
+ },
+ {
+  "id": 275,
+  "price": 89,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://babyaud.io/taip-plugin"
+ },
+ {
+  "id": 9,
+  "price": 199,
+  "currency": "USD",
+  "sale_price": 149.25,
+  "url": "https://www.fabfilter.com/shop",
+  "checked": "2026-12-01"
+ },
+ {
+  "id": 3,
+  "price": 149,
+  "currency": "USD",
+  "sale_price": 111.75,
+  "url": "https://www.fabfilter.com/shop",
+  "checked": "2026-12-01"
+ },
+ {
+  "id": 90,
+  "price": 239.99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://sonnox.com/products/oxford-envolution"
+ },
+ {
+  "id": 82,
+  "price": 159.99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://sonnox.com/products/oxford-inflator"
+ },
+ {
+  "id": 85,
+  "price": 279.99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://sonnox.com/products/oxford-limiter"
+ },
+ {
+  "id": 6676,
+  "price": 159.99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://sonnox.com/products/oxford-transmod"
+ },
+ {
+  "id": 3448,
+  "price": 199,
+  "currency": "USD",
+  "sale_price": 99.5,
+  "url": "https://www.native-instruments.com/products/arkhis"
+ },
+ {
+  "id": 3526,
+  "price": 399,
+  "currency": "USD",
+  "sale_price": 199.5,
+  "url": "https://www.native-instruments.com/products/choir-omnia"
+ },
+ {
+  "id": 4034,
+  "price": 199,
+  "currency": "USD",
+  "sale_price": 99.5,
+  "url": "https://www.native-instruments.com/products/playbox"
+ },
+ {
+  "id": 4163,
+  "price": 99,
+  "currency": "USD",
+  "sale_price": 49.5,
+  "url": "https://www.native-instruments.com/products/session-horns"
+ },
+ {
+  "id": 359,
+  "price": 99.99,
+  "currency": "EUR",
+  "sale_price": 29.99,
+  "url": "https://ikmultimedia.com/products/hammondb3x"
+ },
+ {
+  "id": 6671,
+  "price": 499,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.steinberg.net/wavelab/"
+ },
+ {
+  "id": 390,
+  "price": 119,
+  "currency": "USD",
+  "sale_price": null,
+  "url": "https://www.getgooddrums.com/products/invasion"
+ },
+ {
+  "id": 391,
+  "price": 99,
+  "currency": "USD",
+  "sale_price": null,
+  "url": "https://www.getgooddrums.com/products/modern-and-massive"
+ },
+ {
+  "id": 6775,
+  "price": 99,
+  "currency": "USD",
+  "sale_price": null,
+  "url": "https://app.completeaccess.audio/shop?catalogItemReferenceIdToAddToCart=infinity-bass"
+ },
+ {
+  "id": 6709,
+  "price": 79,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.boomlibrary.com/sound-effects/stereolab/"
+ },
+ {
+  "id": 2313,
+  "price": 399,
+  "currency": "EUR",
+  "sale_price": 299,
+  "url": "https://www.bitwig.com/buy/"
+ },
+ {
+  "id": 288,
+  "price": 69,
+  "currency": "USD",
+  "sale_price": 39.99,
+  "url": "https://kazrog.com/products/kclip-3"
+ },
+ {
+  "id": 553,
+  "price": 225,
+  "currency": "USD",
+  "sale_price": null,
+  "url": "https://www.pulsarmodular.com/product/p410-joyride/"
+ },
+ {
+  "id": 6757,
+  "price": 99,
+  "currency": "USD",
+  "sale_price": null,
+  "url": "https://soundiron.com/products/hyperion-brass-elements"
+ },
+ {
+  "id": 6670,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.wavesfactory.com/audio-plugins/equalizer/"
+ },
+ {
+  "id": 6766,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.softube.com/products/plug-ins/amp-room-engl-savage-mark-ii-suite"
+ },
+ {
+  "id": 6751,
+  "price": 299,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.softube.com/products/plug-ins/chandler-limited-zener-limiter"
+ },
+ {
+  "id": 6755,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.softube.com/products/plug-ins/model-82-sequencing-mono-synth"
+ },
+ {
+  "id": 6760,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.softube.com/products/plug-ins/monoment-bass"
+ },
+ {
+  "id": 58,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.softube.com/products/plug-ins/tape"
+ },
+ {
+  "id": 6754,
+  "price": 199,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.softube.com/products/plug-ins/weiss-deess"
+ },
+ {
+  "id": 6763,
+  "price": 549,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.softube.com/products/plug-ins/weiss-eq1"
+ },
+ {
+  "id": 6774,
+  "price": 199,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.softube.com/products/plug-ins/weiss-mm-1-mastering-maximizer"
+ },
+ {
+  "id": 6809,
+  "price": 159,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.softube.com/products/plug-ins/empirical-labs-mike-e-comp"
+ },
+ {
+  "id": 6609,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://store.solidstatelogic.com/plug-ins/fusion-hf-compressor"
+ },
+ {
+  "id": 6608,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://store.solidstatelogic.com/plug-ins/ssl-fusion-stereo-image-plug-in-"
+ },
+ {
+  "id": 6607,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://store.solidstatelogic.com/plug-ins/ssl-fusion-transformer-plug-in"
+ },
+ {
+  "id": 6610,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://store.solidstatelogic.com/plug-ins/ssl-fusion-violet-eq-plug-in"
+ },
+ {
+  "id": 6752,
+  "price": 49,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://store.solidstatelogic.com/plug-ins/ssl-lmc"
+ },
+ {
+  "id": 6639,
+  "price": 99,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://store.solidstatelogic.com/plug-ins/ssl-native-bus-compressor-2"
+ },
+ {
+  "id": 6621,
+  "price": 149,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://store.solidstatelogic.com/plug-ins/ssl-native-flexverb"
+ },
+ {
+  "id": 6633,
+  "price": 49,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://store.solidstatelogic.com/plug-ins/ssl-native-x-saturator"
+ },
+ {
+  "id": 532,
+  "price": 59,
+  "currency": "GBP",
+  "sale_price": 29,
+  "url": "https://www.masteringthemix.com/products/bassroom"
+ },
+ {
+  "id": 534,
+  "price": 59,
+  "currency": "GBP",
+  "sale_price": 40.8,
+  "url": "https://www.masteringthemix.com/products/fuser"
+ },
+ {
+  "id": 6741,
+  "price": 334.8,
+  "currency": "EUR",
+  "sale_price": 274.8,
+  "url": "https://shop.flux.audio/fr_FR/products/lxp-native-reverb-plug-in-bundle"
+ },
+ {
+  "id": 6740,
+  "price": 550.8,
+  "currency": "EUR",
+  "sale_price": 490.8,
+  "url": "https://shop.flux.audio/fr_FR/products/pcm-native-reverb-plug-in-bundle"
+ },
+ {
+  "id": 1265,
+  "price": 174,
+  "currency": "EUR",
+  "sale_price": 114,
+  "url": "https://shop.flux.audio/fr_FR/products/solera"
+ },
+ {
+  "id": 6731,
+  "price": 274.8,
+  "currency": "EUR",
+  "sale_price": 214.8,
+  "url": "https://shop.flux.audio/fr_FR/products/studio-session-pack"
+ },
+ {
+  "id": 970,
+  "price": 99,
+  "currency": "USD",
+  "sale_price": null,
+  "url": "https://eventide-store.myshopify.com/products/crushstation"
+ },
+ {
+  "id": 538,
+  "price": 99,
+  "currency": "USD",
+  "sale_price": 49.5,
+  "url": "https://eventide-store.myshopify.com/products/equivocate"
+ },
+ {
+  "id": 545,
+  "price": 199,
+  "currency": "USD",
+  "sale_price": 99.5,
+  "url": "https://eventide-store.myshopify.com/products/elevate-mastering-bundle"
+ },
+ {
+  "id": 539,
+  "price": 99,
+  "currency": "USD",
+  "sale_price": 49.5,
+  "url": "https://eventide-store.myshopify.com/products/punctuate"
+ },
+ {
+  "id": 6716,
+  "price": 39,
+  "currency": "EUR",
+  "sale_price": 25,
+  "url": "https://www.sonible.com/products/purecomp/"
+ },
+ {
+  "id": 6729,
+  "price": 39,
+  "currency": "EUR",
+  "sale_price": 25,
+  "url": "https://www.sonible.com/products/purelimit/"
+ },
+ {
+  "id": 6719,
+  "price": 39,
+  "currency": "EUR",
+  "sale_price": 25,
+  "url": "https://www.sonible.com/products/pureverb/"
+ },
+ {
+  "id": 6666,
+  "price": 119,
+  "currency": "USD",
+  "sale_price": null,
+  "url": "https://cradle.app/products/the-god-particle"
+ },
+ {
+  "id": 6721,
+  "price": 179,
+  "currency": "USD",
+  "sale_price": null,
+  "url": "https://cradle.app/products/the-prince"
+ },
+ {
+  "id": 2200,
+  "price": 49,
+  "currency": "EUR",
+  "sale_price": 7,
+  "url": "https://www.meldaproduction.com/MBitFunMB"
+ },
+ {
+  "id": 495,
+  "price": 249,
+  "currency": "EUR",
+  "sale_price": 100,
+  "url": "https://www.meldaproduction.com/MDrummer"
+ },
+ {
+  "id": 6762,
+  "price": 49,
+  "currency": "EUR",
+  "sale_price": 19,
+  "url": "https://www.ujam.com/beatmaker/idol/"
+ },
+ {
+  "id": 6761,
+  "price": 119,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://www.ujam.com/drummer/hot/"
+ },
+ {
+  "id": 6722,
+  "price": 118.8,
+  "currency": "EUR",
+  "sale_price": null,
+  "url": "https://ddmf.eu/magicdeatheye/"
+ },
+ {
+  "id": 330,
+  "price": 69,
+  "currency": "USD",
+  "sale_price": null,
+  "url": "https://www.liquidsonics.com/software/seventh-heaven/"
+ }
+]

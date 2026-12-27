@@ -97,6 +97,11 @@ export type ListingCard = {
   plugin_image_path: string | null; // official visual, null = generic visual
   proof_image_path: string | null; // seller's optional license screenshot
   seller_avatar_path: string | null; // seller's optional profile photo
+  // Developer list price of the plugin bought new (migration 0077), null = not known.
+  plugin_new_price: number | null;
+  plugin_new_price_currency: "EUR" | "USD" | "GBP" | null;
+  plugin_new_price_eur: number | null;
+  plugin_new_sale_price: number | null;
 };
 
 // €45, but €22.50 rather than €22.5.

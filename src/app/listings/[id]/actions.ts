@@ -1,8 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { formatPrice, productName } from "@/lib/catalog";
+import { emailButton, escapeHtml, sendEmail } from "@/lib/email";
 import { PROOF_BUCKET, USER_IMAGE_PATH_RE } from "@/lib/images";
 import { parsePrice } from "@/lib/price";
+import { claimPriceDrop, getUserEmail } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 // The seller adds, replaces or removes the license screenshot of their own listing.
@@ -47,9 +51,44 @@ export async function setListingPrice(formData: FormData) {
   if (!Number.isInteger(id) || id <= 0 || price === null) return;
 
   const supabase = await createClient();
-  const { error } = await supabase.from("listings").update({ price_eur: price }).eq("id", id);
+  // The returned row proves the update went through RLS: only then is anyone emailed.
+  const { data: updated, error } = await supabase
+    .from("listings")
+    .update({ price_eur: price })
+    .eq("id", id)
+    .select("id");
   if (error) console.error("set price failed:", error.message);
+  if (updated?.length) after(() => notifyPriceDrop(id));
   revalidatePath("/", "layout");
+}
+
+// Emails the people who showed interest (alert on the plugin, message or offer on the listing)
+// when the price falls at least 5% under the lowest price they were already told about.
+// Best-effort: runs after the response and never affects the price change itself.
+async function notifyPriceDrop(listingId: number) {
+  const drops = await claimPriceDrop(listingId);
+  const origin = "https://www.pluginresale.com";
+
+  await Promise.all(
+    drops.map(async (drop) => {
+      const email = await getUserEmail(drop.user_id);
+      if (!email) return;
+      const title = productName(drop.developer_name, drop.plugin_name);
+      const price = formatPrice(drop.new_price);
+      await sendEmail({
+        to: email,
+        subject: `Price drop: ${title} now ${price}`,
+        html:
+          `<h2>${escapeHtml(title)} is now ${price}</h2>` +
+          `<p>The seller lowered the price of this used license from ` +
+          `${formatPrice(drop.old_price)} to ${price}.</p>` +
+          emailButton(`${origin}/listings/${listingId}`, "See the listing") +
+          `<p style="color:#55545C;font-size:13px">You get this email because you set an alert ` +
+          `for this plugin, or wrote to the seller or made an offer on this listing. ` +
+          `Alerts can be removed in <a href="${origin}/account#alerts">My account</a>.</p>`,
+      });
+    }),
+  );
 }
 
 // The seller edits the version and description of their own listing (same limits as the
