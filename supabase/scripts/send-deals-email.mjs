@@ -41,16 +41,15 @@ const productName = (l) =>
   l.plugin_name.toLowerCase().startsWith(l.developer_name.toLowerCase())
     ? l.plugin_name
     : `${l.developer_name} ${l.plugin_name}`;
-// Same rule as src/lib/new-price.ts: no saving claimed when the developer's own sale was as
-// cheap as the used license the day the new price was checked.
-const saving = (l) => {
-  if (!l.plugin_new_price_eur) return null;
-  const saleEur = l.plugin_new_sale_price
-    ? (l.plugin_new_price_eur * l.plugin_new_sale_price) / l.plugin_new_price
+// Same rule as src/lib/new-price.ts: the saving is measured against the lowest new price seen
+// at the developer (its sale price the day it was checked, else its list price).
+const newEur = (l) =>
+  l.plugin_new_price_eur
+    ? l.plugin_new_sale_price
+      ? (l.plugin_new_price_eur * l.plugin_new_sale_price) / l.plugin_new_price
+      : Number(l.plugin_new_price_eur)
     : null;
-  if (saleEur !== null && l.price_eur > saleEur * 0.9) return null;
-  return Math.round((1 - l.price_eur / l.plugin_new_price_eur) * 100);
-};
+const saving = (l) => (newEur(l) ? Math.round((1 - l.price_eur / newEur(l)) * 100) : null);
 
 // Only licenses that can really change hands: active, developer allows the transfer.
 const { data: active, error } = await anon
@@ -105,7 +104,7 @@ const card = (l) => {
         }</span>
         ${
           percent !== null && percent >= 10
-            ? `<span style="display:block;margin-top:4px;font-size:13px;color:#55545C">New: about ${euros(Math.round(l.plugin_new_price_eur))} at ${escapeHtml(l.developer_name)} (list price)</span>`
+            ? `<span style="display:block;margin-top:4px;font-size:13px;color:#55545C">New: about ${euros(Math.round(newEur(l)))} at ${escapeHtml(l.developer_name)}${l.plugin_new_sale_price ? " (its sale price)" : " (list price)"}</span>`
             : ""
         }
       </span>
@@ -128,7 +127,7 @@ const html = (token) => `<!doctype html>
     <a href="${ORIGIN}/browse?utm_source=deals-email" style="display:inline-block;padding:12px 20px;background:#C2410C;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600">See all used licenses</a>
   </td></tr>
   <tr><td style="font-size:12px;line-height:1.5;color:#55545C;border-top:1px solid #D9D4C9;padding-top:14px">
-    Prices and availability as of today: a license can be reserved or sold at any time. New prices are the developers' list prices, without their own sales.<br><br>
+    Prices and availability as of today: a license can be reserved or sold at any time. New prices are the lowest we saw at each developer: its sale price when it had one, else its list price.<br><br>
     You get this email because you ticked "Email me good deals on used plugins" on Plugin Resale. We send it twice a month at most.
     <a href="${ORIGIN}/unsubscribe?t=${token}" style="color:#55545C">Unsubscribe</a><br><br>
     Plugin Resale, SAS Boring Vic, contact@pluginresale.com

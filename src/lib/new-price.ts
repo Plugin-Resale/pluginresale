@@ -25,16 +25,14 @@ function saleEur(newPrice: NewPrice): number | null {
   return sale && list && listEur ? (listEur * sale) / list : null;
 }
 
-// Whole percent saved compared to the developer's list price, or null when there is no new
-// price or nothing honest to claim: the saving is too small, or the developer's own sale was
-// as cheap as this used license the day we checked (some list prices are never really charged).
+// Whole percent saved compared to buying new, or null when there is no new price or the saving
+// is too small to mention. "New" is the lowest price we saw at the developer: its sale price
+// the day we checked when there was one, else its list price (some list prices are never
+// really charged, so a saving against them would be inflated).
 export function savingPercent(priceEur: number, newPrice: NewPrice): number | null {
   const listEur = Number(newPrice.plugin_new_price_eur);
   if (!listEur) return null;
-  const price = Number(priceEur);
-  const sale = saleEur(newPrice);
-  if (sale !== null && price > sale * (1 - MIN_SAVING / 100)) return null;
-  const percent = Math.round((1 - price / listEur) * 100);
+  const percent = Math.round((1 - Number(priceEur) / (saleEur(newPrice) ?? listEur)) * 100);
   return percent >= MIN_SAVING ? percent : null;
 }
 
