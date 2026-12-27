@@ -9,12 +9,16 @@
 //   node --env-file=.env.local supabase/scripts/send-deals-email.mjs --test me@example.com one test email
 //   node --env-file=.env.local supabase/scripts/send-deals-email.mjs --send                everyone who opted in
 // Options: --subject "..." --intro "..." --count 8
+// A real send is written to deals-email-log.json (commit it afterwards), and --send refuses to
+// run less than 14 days after the last one, to keep the "twice a month at most" promise.
+// --force sends anyway.
 //
 // Without --listings it picks the active listings with the biggest saving compared to the new
 // price (plugins.new_price_eur, migration 0077), one per seller first, then the newest ones.
 // The preview is written to deals-email-preview.html (not committed): open it in a browser.
 import { writeFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
+import { readLog, record, refusal } from "./deals-email-log.mjs";
 
 const ORIGIN = "https://www.pluginresale.com";
 const args = process.argv.slice(2);
@@ -166,8 +170,18 @@ if (test) {
   // The test link is not a real token: its Unsubscribe button answers with an error, on purpose.
   console.log((await send(test, "00000000-0000-0000-0000-000000000000")) ? `Test sent to ${test}` : "Test failed");
 } else if (args.includes("--send")) {
+  // Twice a month at most: a second send too soon is refused (deals-email-log.mjs).
+  const tooSoon = refusal(readLog());
+  if (tooSoon && !args.includes("--force")) {
+    console.error(`Nothing sent: ${tooSoon}`);
+    console.error("People who opted in were promised two emails a month at most. --force sends anyway.");
+    process.exit(1);
+  }
   const { data: optins, error: optinsError } = await admin.from("deal_email_optins").select("user_id, token");
   if (optinsError) throw optinsError;
+  // Logged before the first email leaves, so a run that stops half-way still blocks a second one.
+  const entry = { sent_at: new Date().toISOString(), subject, listings: picked.map((l) => l.id), recipients: 0 };
+  record(entry);
   let sent = 0;
   for (const optin of optins) {
     const { data } = await admin.auth.admin.getUserById(optin.user_id);
@@ -176,7 +190,9 @@ if (test) {
     if (await send(email, optin.token)) sent += 1;
     await new Promise((resolve) => setTimeout(resolve, 600)); // Resend allows 2 requests a second
   }
+  record({ ...entry, recipients: sent });
   console.log(`Sent to ${sent} of ${optins.length} people who opted in.`);
+  console.log("Written to supabase/scripts/deals-email-log.json: commit that file.");
 } else {
   console.log("Nothing sent. --test <email> sends one test, --send sends to everyone who opted in.");
 }
