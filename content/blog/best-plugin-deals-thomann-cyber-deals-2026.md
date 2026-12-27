@@ -36,7 +36,7 @@ A full mastering editor at 57% off. <a href="https://www.thomann.de/intl/steinbe
 
 <a href="https://www.thomann.de/intl/izotope_ozone_12_standard.htm?offid=1&affid=2491&subid=pluginresale&subid2=blog" rel="sponsored noopener" target="_blank">Ozone 12 Standard</a> for mastering, and <a href="https://www.thomann.de/intl/izotope_rx_12_standard.htm?offid=1&affid=2491&subid=pluginresale&subid2=blog" rel="sponsored noopener" target="_blank">RX 12 Standard</a> at €279 (was €429) for repair. Both are live from day one.
 
-**Starts:** today. **Resale:** yes, free, but a product can only be transferred once. [iZotope transfer rules](/developers/izotope)
+**Starts:** today. **Resale:** yes, but a product can only be transferred once. [iZotope transfer rules](/developers/izotope)
 
 ### 5. Arturia V Collection 11 Pro: €329 (was €554)
 

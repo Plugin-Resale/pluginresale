@@ -40,7 +40,7 @@ So if you sell three iLok plugins to the same buyer, sending them together costs
 
 The fee is paid by credit card by whoever does the transfer, which means the seller. You can of course agree with the buyer to share it: just settle this before the sale.
 
-Some developers add their own fee, others waive theirs and only the iLok fee applies. **iZotope**, for example, charges nothing itself, but the $25 iLok fee applies if the product was activated with iLok. You can check each developer in our [transfer rules database](/developers).
+Some developers add their own fee, others waive theirs and only the iLok fee applies. **Kush Audio**, for example, charges nothing itself: only the iLok fee applies. You can check each developer in our [transfer rules database](/developers).
 
 ## The rules that block a transfer
 

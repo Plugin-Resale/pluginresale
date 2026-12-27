@@ -46,10 +46,9 @@ Some developers are more flexible: **Kilohearts**, for example, transfers bundle
 
 An upgrade is a discount on a new version for people who already own the old one. That creates a chain: the new license depends on the old one.
 
-- **Avid**: a license already used to upgrade can't be transferred separately from the upgraded version.
 - **MOTU**: once you've upgraded, you can't sell the previous version on its own.
 - **XLN Audio**: upgraded Addictive Drums 1 and 2 licenses have to be sold together.
-- **iZotope**: only the current version is transferred, and past versions are disabled.
+- **iZotope**: only the newest version is transferred, and the older licenses are revoked.
 - **Bitwig**: crossgrade licenses can be transferred only if the new owner is eligible for the crossgrade.
 
 In short: you sell the latest version, and you give up the older ones with it.

@@ -23,14 +23,13 @@ Restrictions: **educational licenses** are personal and can't be sold, and **OEM
 
 ## Pro Tools (Avid): perpetual licenses only
 
-Avid has a **Transfer of Ownership** program for perpetual Pro Tools licenses. The original owner submits a request through Avid's licensing site or Avid Customer Care and gives up every copy of the software; Avid then reassigns the license to the buyer. Avid charges a **transfer fee**.
+Avid has a **Transfer of Ownership** program for perpetual Pro Tools licenses. You open a case with Avid Support, both sides sign a form, and Avid moves the license to the buyer. Avid's form asks for a paid support code: **$39.95** for Pro Tools software, **$79.95** for Pro Tools HD.
 
 Restrictions:
 
 - **Subscriptions** can't be transferred, only perpetual licenses.
-- A license can be transferred **only once**, permanently.
-- **Academic** and **NFR** licenses are excluded.
-- A license that was used to **upgrade** can't be sold separately from the upgraded version.
+- **Educational**, **NFR**, back-up, trial and temporary licenses are excluded.
+- The seller must be the **registered owner** of Pro Tools.
 
 ## Bitwig Studio: by email
 
